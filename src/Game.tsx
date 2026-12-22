@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Heart, Pause, Play, RotateCcw } from 'lucide-react'
+import { Heart, Pause, Play, RotateCcw } from './icons'
 import { createGame, H, stages, W, type Hud } from './arcade'
 import type { Options } from './library'
+import { useStore } from './storage'
 import { books } from './words'
 import { tone } from './sound'
 import './game.css'
@@ -13,15 +14,33 @@ export function Game({ opts, blocked }: { opts: Options; blocked: boolean }) {
   const game = useRef<ReturnType<typeof createGame> | null>(null)
   const sound = useRef(opts.sound)
   sound.current = opts.sound
-  const [level, select] = useState(0)
+  const { read, save } = useStore()
+  const [level, select] = useState(() => read('level', 0))
+  const [wins, setWins] = useState(() => read<number[]>('wins', []))
   const [hud, set] = useState<Hud>({ score: 0, kills: 0, hp: 5, goal: 10, keys: [], status: 'idle' })
   useEffect(() => {
-    const engine = createGame(ref.current!, level, prompts, set, (s) => {
-      if (sound.current) tone(s)
-    })
+    save('level', level)
+    const engine = createGame(
+      ref.current!,
+      level,
+      prompts,
+      (next) => {
+        set(next)
+        if (next.status === 'won') {
+          const cleared = read<number[]>('wins', [])
+          if (cleared.includes(level)) return
+          const updated = [...cleared, level]
+          save('wins', updated)
+          setWins(updated)
+        }
+      },
+      (s) => {
+        if (sound.current) tone(s)
+      },
+    )
     game.current = engine
     return () => engine.stop()
-  }, [level])
+  }, [level, read, save])
   useEffect(() => {
     if (blocked) game.current?.pause()
   }, [blocked])
@@ -38,6 +57,7 @@ export function Game({ opts, blocked }: { opts: Options; blocked: boolean }) {
             onClick={() => select(i)}
           >
             <b>0{i + 1}</b> {name}
+            {wins.includes(i) && <span aria-label="已通关"> ✓</span>}
           </button>
         ))}
       </div>

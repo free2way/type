@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, RotateCcw } from 'lucide-react'
+import { ArrowRight, RotateCcw } from './icons'
 import { Keyboard } from './Keyboard'
-import { read, save, type KeyboardLayout } from './library'
+import type { KeyboardLayout } from './library'
+import { useStore } from './storage'
 
 const stages = [
   {
@@ -52,7 +53,8 @@ type Progress = { stage: number; index: number }
 const initialProgress: Progress = { stage: 0, index: 0 }
 
 export function Alphabet({ layout, onWords }: { layout: KeyboardLayout; onWords: () => void }) {
-  const saved = read<Progress>('alphabet', initialProgress)
+  const { read, save } = useStore()
+  const [saved] = useState(() => read<Progress>('alphabet', initialProgress))
   const [stageIndex, setStage] = useState(() => Math.max(0, Math.min(stages.length - 1, saved.stage)))
   const [index, setIndex] = useState(() => Math.max(0, saved.index))
   const [hit, setHit] = useState({ code: '', bad: false })

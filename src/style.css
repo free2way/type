@@ -151,6 +151,101 @@ nav svg {
   background: #ddd9d1;
   margin: 0 4px;
 }
+.accountButton,
+.currentUser,
+.currentUser button,
+.accountForm .copyGuest {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.accountButton {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ab421f;
+  background: #ffede3;
+  border-radius: 20px;
+}
+.accountButton:hover {
+  background: #ffe3d4;
+}
+.accountButton span,
+.currentUser strong {
+  max-width: 6em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.currentUser {
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #f3f0e9;
+  border-radius: 12px;
+}
+.currentUser strong {
+  flex: 1;
+  max-width: none;
+}
+.currentUser button {
+  color: #a94322;
+  font-size: 14px;
+}
+.accountTabs {
+  display: flex;
+  background: #eeeae2;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.accountTabs button {
+  flex: 1;
+  padding: 8px;
+  color: #716b61;
+  border-radius: 9px;
+}
+.accountTabs [aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 4px #513e241a;
+  color: #b4431d;
+  font-weight: 650;
+}
+.accountForm,
+.accountForm label {
+  display: grid;
+  gap: 15px;
+}
+.accountForm label {
+  gap: 7px;
+  font-size: 14px;
+}
+.accountForm input:not([type='checkbox']) {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  background: white;
+  border: 1px solid #dbd6ca;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.copyGuest input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--orange);
+}
+.accountForm [role='alert'] {
+  color: #ad321d;
+  font-size: 14px;
+}
+.panel .accountNote {
+  margin: 14px 0 0;
+  color: #736d64;
+}
+.toast button {
+  color: #ffbca0;
+  margin-left: 10px;
+}
 .icon {
   width: 36px;
   height: 36px;
@@ -722,6 +817,23 @@ textarea {
     margin-top: 4vh;
   }
 }
+@media (min-width: 761px) and (max-width: 1200px) {
+  .headerInner {
+    width: 96%;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+  }
+  nav {
+    justify-content: center;
+    gap: 2vw;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .accountButton span {
+    max-width: 4em;
+  }
+}
 @media (max-width: 1000px) {
   :root {
     --width: 92vw;
@@ -759,6 +871,11 @@ textarea {
   }
   .progress div {
     width: 7vw;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  nav svg {
+    display: none;
   }
 }
 @media (max-width: 760px) {
@@ -864,6 +981,29 @@ textarea {
   }
   .panel {
     padding: 20px;
+  }
+}
+@media (max-width: 475px) {
+  .headerInner {
+    width: 95%;
+  }
+  .tools i, nav svg {
+    display: none;
+  }
+  .tools .icon {
+    width: 30px;
+  }
+  .accountButton {
+    padding: 7px 9px;
+    gap: 4px;
+  }
+  .accountButton span {
+    max-width: 3em;
+  }
+}
+@media (max-width: 360px) {
+  .brand img {
+    display: none;
   }
 }
 @media (max-width: 550px) {

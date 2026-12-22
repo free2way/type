@@ -15,26 +15,18 @@ import {
   Star,
   Target,
   Upload,
+  UserRound,
   Volume2,
   VolumeX,
-} from 'lucide-react'
+} from './icons'
 import { Keyboard } from './Keyboard'
 import { Alphabet } from './Alphabet'
+import { Account } from './Account'
+import { currentUser, makeStore, Store, useStore, type User } from './storage'
 import { Dialog, Importer, Library, Settings } from './Panels'
 import { Game } from './Game'
 import { books } from './words'
-import {
-  defaults,
-  example,
-  getWords,
-  names,
-  read,
-  save,
-  size,
-  splitText,
-  time,
-  type Options,
-} from './library'
+import { defaults, example, getWords, names, size, splitText, time, type Options } from './library'
 import { tone, speak, stopSpeech } from './sound'
 import '@fontsource-variable/dm-sans'
 import './style.css'
@@ -44,10 +36,30 @@ const modes = ['字母入门', '单词练习', '长文练习', '飞行游戏']
 const emptyHit = { code: '', bad: false }
 const zero = { correct: 0, total: 0, finished: 0 }
 function App() {
-  const [mode, setMode] = useState(1)
+  const [user, setUser] = useState(currentUser)
+  const [failed, setFailed] = useState(false)
+  const store = useMemo(() => makeStore(user?.id ?? '', () => setFailed(true)), [user?.id])
+  return (
+    <Store.Provider value={store}>
+      <Workspace key={user?.id ?? 'guest'} user={user} change={setUser} />
+      {failed && (
+        <div className="toast" role="alert">
+          无法保存部分练习记录，请检查浏览器存储空间。
+          <button onClick={() => setFailed(false)}>知道了</button>
+        </div>
+      )}
+    </Store.Provider>
+  )
+}
+
+function Workspace({ user, change }: { user: User | null; change: (user: User | null) => void }) {
+  const { read, save } = useStore()
+  const [mode, setMode] = useState(() => read('mode', 1))
+  const [accountOpen, showAccount] = useState(false)
   const [opts, setOpts] = useState(() => ({ ...defaults, ...read('opts', defaults) }))
   const [settings, showSettings] = useState(false)
-  const [full, setFull] = useState(false)
+  const blocked = settings || accountOpen
+  const [full, setFull] = useState(!!document.fullscreenElement)
   const [toast, setToast] = useState('')
   const timer = useRef(0)
   function notify(text: string) {
@@ -64,8 +76,16 @@ function App() {
     const change = () => setFull(!!document.fullscreenElement)
     document.addEventListener('fullscreenchange', change)
     window.speechSynthesis?.getVoices()
-    return () => document.removeEventListener('fullscreenchange', change)
+    return () => {
+      document.removeEventListener('fullscreenchange', change)
+      clearTimeout(timer.current)
+    }
   }, [])
+  function navigate(next: number) {
+    stopSpeech()
+    setMode(next)
+    save('mode', next)
+  }
   const volume = opts.sound ? '关闭声音' : '开启声音'
   return (
     <>
@@ -77,20 +97,25 @@ function App() {
           </div>
           <nav>
             {[Keys, BookOpen, FileText, Gamepad2].map((Icon, i) => (
-              <button
-                key={i}
-                aria-current={i === mode ? 'page' : undefined}
-                onClick={() => {
-                  setMode(i)
-                  stopSpeech()
-                }}
-              >
+              <button key={i} aria-current={i === mode ? 'page' : undefined} onClick={() => navigate(i)}>
                 <Icon />
                 {modes[i]}
               </button>
             ))}
           </nav>
           <div className="tools">
+            <button
+              className="accountButton"
+              aria-haspopup="dialog"
+              title={user ? user.name + ' · 切换用户或退出登录' : '登录或创建本机账号'}
+              onClick={() => {
+                stopSpeech()
+                showAccount(true)
+              }}
+            >
+              <UserRound />
+              <span>{user?.name ?? '登录'}</span>
+            </button>
             <button
               title={volume}
               aria-label={volume}
@@ -137,12 +162,13 @@ function App() {
         </div>
       </header>
       {mode === 3 ? (
-        <Game opts={opts} blocked={settings} />
+        <Game opts={opts} blocked={blocked} />
       ) : mode === 0 ? (
-        <Alphabet layout={opts.layout} onWords={() => setMode(1)} />
+        <Alphabet layout={opts.layout} onWords={() => navigate(1)} />
       ) : (
-        <Practice key={mode} textMode={mode === 2} opts={opts} blocked={settings} notify={notify} />
+        <Practice key={mode} textMode={mode === 2} opts={opts} blocked={blocked} notify={notify} />
       )}
+      {accountOpen && <Account user={user} change={change} close={() => showAccount(false)} />}
       {settings && (
         <Dialog title="练习设置" close={() => showSettings(false)}>
           <Settings opts={opts} set={update} />
@@ -168,6 +194,7 @@ function Practice({
   blocked: boolean
   notify: (msg: string) => void
 }) {
+  const { read, save } = useStore()
   const [book, setBook] = useState(() => read('book', 0))
   const [stars, setStars] = useState(() => read<string[]>('stars', []))
   const [errors, setErrors] = useState(() => read<string[]>('errors', []))
@@ -185,7 +212,13 @@ function Practice({
   const index = Math.min(length - 1, progress[slot] || 0)
   const word = list[index] ?? books[0].words[0]
   const target = textMode ? lines[index] : word.en
-  const [count, setCount] = useState(0)
+  const sessionKey = textMode ? 'textSession' : 'wordSession'
+  const [resume] = useState(() => {
+    const empty = { slot, index, target, count: 0, stats: zero, seconds: 0, done: false }
+    const last = read(sessionKey, empty)
+    return last.slot === slot && last.index === index && last.target === target ? last : empty
+  })
+  const [count, setCount] = useState(resume.count)
   const [hidden, hide] = useState(false)
   const [hit, setHit] = useState(emptyHit)
   const [modal, setModal] = useState('')
@@ -193,9 +226,14 @@ function Practice({
   useEffect(() => {
     if (!opts.sound || !opts.auto || blocked) setSpoken(-1)
   }, [opts.sound, opts.auto, blocked])
-  const [stats, setStats] = useState(zero)
-  const [seconds, setSeconds] = useState(0)
-  const [done, setDone] = useState(false)
+  const [stats, setStats] = useState(resume.stats)
+  const [seconds, setSeconds] = useState(resume.seconds)
+  const [done, setDone] = useState(resume.done)
+  const [started, setStarted] = useState(false)
+  const [persist, setPersist] = useState(true)
+  useEffect(() => {
+    if (persist) save(sessionKey, { slot, index, target, count, stats, seconds, done })
+  }, [sessionKey, slot, index, target, count, stats, seconds, done, save, persist])
   const [ready, setReady] = useState(false)
   const flash = useRef(0)
   const groupStart = textMode ? 0 : index - (index % size)
@@ -225,7 +263,7 @@ function Practice({
     const updated = [...progress]
     updated[textMode ? 5 : b] = i
     setProgress(updated)
-    save('progress', updated)
+    if (persist) save('progress', updated)
     if (!textMode) {
       setBook(b)
       save('book', b)
@@ -295,6 +333,7 @@ function Practice({
     else if (key === 'ArrowLeft' && index > 0) jump(index - 1, book, !textMode && index === groupStart)
     else if (key === ' ' && !textMode && target[count] !== ' ' && !complete) say(target, true)
     else if (key.length === 1) {
+      setStarted(true)
       let cursor = count,
         expected = target,
         position = index
@@ -328,12 +367,12 @@ function Practice({
     flash.current = window.setTimeout(() => setHit(emptyHit), bad ? 300 : 135)
   }
   useEffect(() => {
-    if (!stats.total || paused) return
+    if (!started || !stats.total || paused) return
     const interval = setInterval(() => {
       if (!document.hidden) setSeconds((n) => n + 1)
     }, 1000)
     return () => clearInterval(interval)
-  }, [!!stats.total, paused])
+  }, [started, !!stats.total, paused])
   useEffect(() => {
     if (!complete || paused) return
     const delay = setTimeout(next, 330)
@@ -382,8 +421,9 @@ function Practice({
     setStats(zero)
     setSeconds(0)
     setReady(false)
-    if (!save('text', value)) notify('存储空间不足，本次长文仅在当前页面生效')
-    save('progress', p)
+    const saved = save('text', value)
+    setPersist(saved)
+    if (saved) save('progress', p)
   }
   const sentence = word.example.split(new RegExp('(' + word.en + ')', 'i'))
   const small = Math.min(
@@ -507,7 +547,12 @@ function Practice({
           </div>
         )}
       </div>
-      <Keyboard target={opts.hints && !hidden ? nextKey : ''} press={press} hit={hit} layout={opts.layout} />
+      <Keyboard
+        target={opts.hints && !hidden ? nextKey : ''}
+        press={press}
+        hit={hit}
+        layout={opts.layout}
+      />
       <div className="shortcuts">
         {!textMode && (
           <button onClick={() => say(target, true)}>

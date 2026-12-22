@@ -8,7 +8,7 @@ import {
   Delete,
   MoveRight,
   ArrowBigUp,
-} from 'lucide-react'
+} from './icons'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { KeyboardLayout } from './library'
 

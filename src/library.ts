@@ -11,21 +11,6 @@ export const defaults = {
   layout: detectedLayout,
 }
 export type Options = typeof defaults
-export function read<T>(key: string, fallback: T): T {
-  try {
-    return JSON.parse(localStorage.getItem('typepilot.' + key) ?? 'null') ?? fallback
-  } catch {
-    return fallback
-  }
-}
-export function save(key: string, value: unknown) {
-  try {
-    localStorage.setItem('typepilot.' + key, JSON.stringify(value))
-  } catch {
-    return false
-  }
-  return true
-}
 export const byName = new Map(allWords.map((w) => [w.en, w]))
 export const getWords = (names: string[]) =>
   names.map((n) => byName.get(n)).filter((w): w is Word => !!w)

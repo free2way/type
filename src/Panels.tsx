@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, ChevronLeft, ChevronRight, FileUp, Search, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, FileUp, Search, X } from './icons'
 import { names, size, splitText, type Options } from './library'
 import type { Word } from './words'
 

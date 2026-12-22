@@ -1,0 +1,10 @@
+# 插画生成记录
+
+使用内置 image_gen 工具生成，原始图片保存为 [public/flight.png](../public/flight.png)。页面通过 CSS 分别展示左右两幅插画。
+
+## Prompt
+
+Use case: illustration-story. An ultra wide horizontal 3:1 graphic asset on pure flat white. Two separate small editorial travel spot illustrations aligned horizontally at the same height on the left and right edges. The entire middle 34% is pure white empty space, a large blank gap between illustrations. No text anywhere. No divider. Refined airy nostalgic 1930s aviation travel journal style, delicately hand-drawn, warm dark taupe ink contours with fine hatching and screenprint gouache accents, limited colors. Charming and elegant.
+LEFT third: A dynamic orange vermilion red and ivory vintage propeller airplane, single-engine low-wing monoplane, three-quarter side view with its spinning nose propeller facing RIGHT and tilted a little upwards, banking to show its foreshortened wings, dark charcoal cockpit, white speed stripe on its red body and white wing stripes, two little black landing wheels. The red plane takes about half of the left vignette width, offset toward the right. A thin dashed curved contrail loops once behind it on the left and swoops down. Several delicate pale warm gray line-art wispy cumulus clouds with small speed marks around it. No ground under plane. 
+RIGHT third: A low wide alpine mountain range in warm light taupe engraved pen lines, ivory snow, with a few dark forest pines on the foothills around its base and a small flat pale apricot orange circle of sun peeking out behind the peaks. Two wisps of airy thin outlined horizontal clouds and three tiny flying bird silhouettes near peaks. Bottom of mountains trails off into white sketch strokes. This vignette is lighter, finer and more muted than the red airplane.
+Keep all artwork completely in frame, with small white margins. Plain white background right through the center. No terrain joining them. No paper texture outside illustrations, no border, no text, no letters or numbers, no logos, no shadows, no watermark, no mockup.

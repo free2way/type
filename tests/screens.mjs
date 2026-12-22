@@ -1,0 +1,20 @@
+import { chromium } from 'playwright'
+const browser = await chromium.launch()
+const p = await browser.newPage()
+p.on('pageerror', (e) => console.log(e))
+await p.goto('http://127.0.0.1:5175')
+await p.waitForSelector('.keyboard')
+await p.evaluate(() => document.fonts.ready)
+async function capture(name, width, height) {
+  await p.setViewportSize({ width, height })
+  await p.waitForTimeout(300)
+  await p.screenshot({ path: '/tmp/typepilot-' + name + '.png', fullPage: true })
+}
+await capture('full', 1440, 900)
+await capture('laptop', 1280, 720)
+await capture('phone', 390, 844)
+await p.getByText('长文练习').click()
+await capture('article', 1280, 800)
+await p.getByText('飞行游戏').click()
+await capture('game', 1280, 850)
+await browser.close()

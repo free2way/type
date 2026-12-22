@@ -1,0 +1,257 @@
+.keyboardArea {
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.keyboard {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #c2baaa;
+  border-radius: 2.3cqw;
+  background: linear-gradient(#e8e3d8, #d9d2c6);
+  box-shadow:
+    0 0.22cqw 0.09cqw #fffcf4 inset,
+    0 -0.4cqw 0.13cqw #c7bfb1 inset,
+    0 0.15cqw 0.15cqw #ada496,
+    0 1.3cqw 2.5cqw -0.55cqw #6147282e,
+    0 0.5cqw 0.65cqw -0.3cqw #6348301f;
+  padding: 1.4cqw 1.42cqw 1.93cqw;
+}
+.keyboard:before {
+  content: '';
+  position: absolute;
+  inset: 1.32cqw 1.34cqw 1.87cqw;
+  background: #b6aea0;
+  border-radius: 1.22cqw;
+  box-shadow:
+    0 0.18cqw 0.4cqw #5a514691 inset,
+    0 1px #fff8;
+  z-index: -1;
+}
+.row {
+  display: flex;
+  height: 6.25cqw;
+}
+.slot {
+  min-width: 0;
+  padding: 0.245cqw;
+}
+.key {
+  --cap: #fdfbf5;
+  --cap2: #f6f3eb;
+  --wall: #ded8cd;
+  --side: #c9c2b6;
+  --edge: #ada599;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--edge);
+  border-radius: 0.96cqw;
+  background: linear-gradient(100deg, var(--wall), var(--side) 80%);
+  box-shadow:
+    0 0.23cqw 0.15cqw #4a41366b,
+    0 0.05cqw 0.11cqw #453b3491;
+  color: #373531;
+  font-size: 2cqw;
+  font-weight: 620;
+  transition:
+    transform 0.06s,
+    box-shadow 0.06s;
+  -webkit-tap-highlight-color: transparent;
+}
+.key:hover:not(:disabled) {
+  color: inherit;
+  filter: brightness(1.025);
+}
+.face {
+  position: absolute;
+  inset: 0 0.13cqw 0.45cqw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.56cqw;
+  border-radius: 0.77cqw;
+  background: linear-gradient(165deg, var(--cap), var(--cap2));
+  box-shadow:
+    inset 0 0.12cqw 0.1cqw #ffffffcf,
+    0 0.1cqw 0.09cqw #6257442b;
+  line-height: 1;
+  white-space: nowrap;
+}
+.key svg {
+  width: 1.85cqw;
+  height: 1.85cqw;
+  stroke-width: 1.9;
+}
+.key[data-code='KeyF'] .face:before,
+.key[data-code='KeyJ'] .face:before {
+  content: '';
+  position: absolute;
+  width: 1.22cqw;
+  height: 0.19cqw;
+  bottom: 0.54cqw;
+  border-radius: 2px;
+  background: #c8c3b9;
+  box-shadow: 0 1px #fff;
+}
+.modifier {
+  --cap: #e6e1d7;
+  --cap2: #dad4c9;
+  --side: #b5ad9f;
+  --wall: #c8c0b1;
+  --edge: #a39b8d;
+  font-size: 1.42cqw;
+  font-weight: 570;
+  color: #46423d;
+}
+.key[data-code^='Meta'] .face {
+  gap: 0.34cqw;
+}
+.key[data-code^='Meta'] svg {
+  width: 1.55cqw;
+}
+.key[data-code^='Arrow'] svg {
+  width: 2.1cqw;
+  height: 2.1cqw;
+  stroke-width: 2.4;
+}
+.key[data-code='Backspace'] {
+  font-size: 1.29cqw;
+}
+.key[data-code='CapsLock'] .face:before {
+  content: '';
+  width: 0.51cqw;
+  height: 0.51cqw;
+  border-radius: 50%;
+  background: #ada698;
+  box-shadow: inset 0 0.12cqw 0.12cqw #7f786c66;
+}
+.key[data-code='CapsLock'].pressed .face:before {
+  background: #e95d32;
+}
+.symbol .face {
+  flex-direction: column;
+  gap: 0.22cqw;
+  font-size: 1.6cqw;
+}
+.symbol small {
+  font-size: 1.38cqw;
+}
+.key[data-code='Escape'],
+.key[data-code='Enter'],
+.key.hint {
+  --cap: #ff865d;
+  --cap2: #f5683c;
+  --wall: #ec633b;
+  --side: #c74b23;
+  --edge: #bb4a27;
+  color: white;
+}
+.key[data-code='Escape'],
+.key[data-code='Enter'] {
+  font-size: 1.6cqw;
+}
+.key:is([data-code='Escape'], [data-code='Enter'], .hint):hover:not(:disabled) {
+  color: #fff;
+}
+.key:is([data-code='Escape'], [data-code='Enter'], .hint) .face {
+  box-shadow:
+    inset 0 0.14cqw 0.12cqw #ffb492,
+    0 0.12cqw 0.1cqw #ac442d40;
+  text-shadow: 0 1px #b4412155;
+}
+.key.hint {
+  --cap: #ff7646;
+  --cap2: #f45c2c;
+}
+.key.pressed {
+  transform: translateY(0.28cqw);
+  box-shadow: 0 0.04cqw 0.1cqw #6d5e50;
+  --cap: #48443e;
+  --cap2: #35312b;
+  --wall: #332f29;
+  --side: #201d19;
+  color: #fff !important;
+}
+.key.bad {
+  --cap: #dc4132;
+  --cap2: #bc3124;
+  --side: #90241b;
+  --wall: #ba3528;
+}
+.spaceLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.35cqw;
+  opacity: 0.58;
+}
+.spaceLogo img {
+  width: 3cqw;
+  filter: grayscale(1);
+}
+.spaceLogo:before,
+.spaceLogo:after {
+  content: '';
+  width: 2cqw;
+  height: 1px;
+  background: #bcb6ac;
+}
+@media (max-width: 760px) {
+  .row {
+    height: 7cqw;
+  }
+  .key {
+    border-width: 0.5px;
+  }
+  .modifier {
+    font-size: 1.6cqw;
+  }
+  .key[data-code='CapsLock'] .face:before,
+  .key[data-code='Backspace'] svg,
+  .key[data-code^='Meta'] svg {
+    display: none;
+  }
+}
+@media (max-width: 550px) {
+  .row {
+    height: 9cqw;
+  }
+  .key {
+    font-size: 2.8cqw;
+  }
+  .modifier,
+  .key[data-code='Backspace'],
+  .key[data-code='Enter'],
+  .key[data-code='Escape'] {
+    font-size: 1.85cqw;
+  }
+  .symbol .face {
+    font-size: 2.3cqw;
+  }
+  .symbol small {
+    font-size: 1.85cqw;
+  }
+  .key svg {
+    display: none;
+  }
+  .key[data-code^='Arrow'] svg {
+    display: block;
+    width: 3cqw;
+    height: 3cqw;
+  }
+}
+.key.hint:not(.pressed) {
+  --cap: #ffe2c8;
+  --cap2: #ffccb0;
+  --wall: #f99970;
+  --side: #f69166;
+  --edge: #e65d2a;
+  color: #be3e12;
+}
+.key.hint:not(.pressed) .face {
+  box-shadow:
+    inset 0 0 0 0.14cqw #ff9164,
+    0 0.1cqw 0.12cqw #ce441f66;
+  text-shadow: none;
+}

@@ -1,0 +1,187 @@
+.arcade {
+  width: min(94vw, 950px, 103vh);
+  padding-top: clamp(14px, 3vh, 30px);
+}
+.levels,
+.levels button,
+.controls,
+.controls span,
+.hud,
+.hud span,
+.gameMenu > div,
+.gameMenu button,
+.mobileFire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.levels {
+  gap: 16px;
+  margin-bottom: 2.4vh;
+}
+.levels button {
+  padding: 9px 16px;
+  font-size: 15px;
+  font-weight: 550;
+  color: #726a62;
+  border-radius: 10px;
+}
+.levels .chosen {
+  background: #f9e6da;
+  color: #cb4821;
+}
+.levels b {
+  font-weight: 850;
+}
+.machine {
+  border-radius: 18px;
+  padding: 8px;
+  background: #223341;
+  box-shadow:
+    0 5px 0 #15202a,
+    0 13px 30px #3f464333;
+}
+.hud {
+  justify-content: space-between;
+  color: #e3e5e0;
+  font-size: 14px;
+  padding: 4px 16px 12px;
+}
+.hud b {
+  font: bold 18px monospace;
+  color: #ffdb92;
+}
+.hud .hearts {
+  gap: 5px;
+}
+.hearts svg {
+  stroke: none;
+}
+.hud button {
+  color: white;
+  padding: 3px;
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  container-type: inline-size;
+}
+canvas {
+  width: 100%;
+  display: block;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+.screen:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, #05193417 3px 4px);
+}
+.gameMenu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: radial-gradient(ellipse at center, #0e213c88, #0e213c22);
+  z-index: 1;
+  text-shadow: 0 2px 0 #192c3c;
+}
+.gameMenu .mission {
+  font: bold clamp(12px, 2cqw, 20px) monospace;
+  letter-spacing: 0.14em;
+  color: #ffdf99;
+}
+.gameMenu h1 {
+  font-size: 7cqw;
+  margin: 0.6cqw 0 0;
+  letter-spacing: 0.08em;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.35;
+  color: #fff6db;
+  text-shadow:
+    0 0.55cqw #142333,
+    -0.3cqw 0.12cqw #142333,
+    0.3cqw 0.12cqw #142333;
+}
+.gameMenu p {
+  font-size: clamp(12px, 1.85cqw, 18px);
+  font-weight: 600;
+  margin: 1cqw 0 3cqw;
+}
+.gameMenu button {
+  font-size: clamp(13px, 2cqw, 18px);
+  border-radius: 6px;
+  background: #f06234;
+  box-shadow:
+    0 4px 0 #a3391d,
+    0 7px 0 #202836;
+  padding: 1.4cqw 3.2cqw;
+}
+.gameMenu .restart {
+  background: #263847;
+  box-shadow: 0 4px 0 #18222c;
+}
+.controls {
+  gap: 2.1vw;
+  margin-top: 3.6vh;
+  font-size: 14px;
+  color: #665f55;
+  flex-wrap: wrap;
+}
+.mobileFire {
+  display: none;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .mobileFire {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .mobileFire button {
+    background: #fde4d7;
+    border-radius: 7px;
+    padding: 13px 18px;
+    color: #bf451c;
+    font-weight: 700;
+  }
+  .levels {
+    gap: 5px;
+  }
+  .levels button {
+    padding: 7px;
+    font-size: 13px;
+    gap: 3px;
+  }
+  .hud {
+    font-size: 12px;
+    padding: 3px 3px 10px;
+  }
+  .hud b {
+    font-size: 13px;
+  }
+  .hud .hearts,
+  .hud span {
+    gap: 3px;
+  }
+  .hearts svg {
+    width: 12px;
+  }
+  .controls {
+    font-size: 12px;
+    gap: 18px;
+  }
+  .gameMenu {
+    padding-top: 7cqw;
+  }
+  .gameMenu h1 {
+    font-size: 8cqw;
+  }
+}

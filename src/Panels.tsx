@@ -72,7 +72,18 @@ export function Settings({ opts, set }: { opts: Options; set: (opts: Options) =>
           ))}
         </select>
       </label>
-      <p className="note">使用设备的英语语音。为保证按键准确，请切换至英文输入法。</p>
+      <label className="option">
+        键盘布局
+        <select
+          aria-label="键盘布局"
+          value={opts.layout}
+          onChange={(e) => set({ ...opts, layout: e.target.value as Options['layout'] })}
+        >
+          <option value="mac">Mac</option>
+          <option value="win">Windows</option>
+        </select>
+      </label>
+      <p className="note">按键图会按所选设备显示 Command / Option 或 Win / Alt。输入时请使用英文输入法。</p>
     </div>
   )
 }

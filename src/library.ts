@@ -1,6 +1,15 @@
 import { allWords, books, type Word } from './words'
 export const size = 20
-export const defaults = { sound: true, auto: true, click: true, hints: true, rate: 0.9 }
+export type KeyboardLayout = 'mac' | 'win'
+const detectedLayout: KeyboardLayout = /Mac|iPhone|iPad|iPod/.test(navigator.platform) ? 'mac' : 'win'
+export const defaults = {
+  sound: true,
+  auto: true,
+  click: true,
+  hints: true,
+  rate: 0.9,
+  layout: detectedLayout,
+}
 export type Options = typeof defaults
 export function read<T>(key: string, fallback: T): T {
   try {

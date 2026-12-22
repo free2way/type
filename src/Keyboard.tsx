@@ -10,6 +10,7 @@ import {
   ArrowBigUp,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
+import type { KeyboardLayout } from './library'
 
 type Key = { code: string; label: ReactNode; key: string; size: number; alt?: string; mod?: boolean }
 const mod = (code: string, label: ReactNode, size = 1, key = code): Key => ({
@@ -130,10 +131,12 @@ export function Keyboard({
   target,
   hit,
   press,
+  layout,
 }: {
   target: string
   hit: { code: string; bad: boolean }
   press: (key: string, code: string) => void
+  layout: KeyboardLayout
 }) {
   const [shift, setShift] = useState(false)
   const [caps, setCaps] = useState(false)
@@ -166,7 +169,7 @@ export function Keyboard({
   const shifted = shift || held.some((k) => k.startsWith('Shift'))
   return (
     <div className="keyboardArea">
-      <div className="keyboard" aria-label="屏幕键盘">
+      <div className="keyboard" aria-label={layout === 'mac' ? 'Mac 屏幕键盘' : 'Windows 屏幕键盘'}>
         {rows.map((row, i) => (
           <div key={i} className="row">
             {row.map((k) => {
@@ -185,6 +188,16 @@ export function Keyboard({
                 active ? 'pressed' : '',
                 hit.code === k.code && hit.bad ? 'bad' : '',
               ].join(' ')
+              const label =
+                k.code.startsWith('Meta')
+                  ? layout === 'mac'
+                    ? <><Command /> Cmd</>
+                    : '⊞ Win'
+                  : k.code.startsWith('Alt')
+                    ? layout === 'mac'
+                      ? '⌥ Option'
+                      : 'Alt'
+                    : k.label
               return (
                 <div className="slot" key={k.code} style={{ flex: k.size }}>
                   <button
@@ -214,7 +227,7 @@ export function Keyboard({
                           {k.label}
                         </>
                       ) : (
-                        k.label
+                        label
                       )}
                     </span>
                   </button>

@@ -19,6 +19,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { Keyboard } from './Keyboard'
+import { Alphabet } from './Alphabet'
 import { Dialog, Importer, Library, Settings } from './Panels'
 import { Game } from './Game'
 import { books } from './words'
@@ -39,11 +40,11 @@ import '@fontsource-variable/dm-sans'
 import './style.css'
 import './keyboard.css'
 
-const modes = ['单词练习', '长文练习', '飞行游戏']
+const modes = ['字母入门', '单词练习', '长文练习', '飞行游戏']
 const emptyHit = { code: '', bad: false }
 const zero = { correct: 0, total: 0, finished: 0 }
 function App() {
-  const [mode, setMode] = useState(0)
+  const [mode, setMode] = useState(1)
   const [opts, setOpts] = useState(() => ({ ...defaults, ...read('opts', defaults) }))
   const [settings, showSettings] = useState(false)
   const [full, setFull] = useState(false)
@@ -75,7 +76,7 @@ function App() {
             TypePilot
           </div>
           <nav>
-            {[Keys, FileText, Gamepad2].map((Icon, i) => (
+            {[Keys, BookOpen, FileText, Gamepad2].map((Icon, i) => (
               <button
                 key={i}
                 aria-current={i === mode ? 'page' : undefined}
@@ -135,10 +136,12 @@ function App() {
           </div>
         </div>
       </header>
-      {mode === 2 ? (
+      {mode === 3 ? (
         <Game opts={opts} blocked={settings} />
+      ) : mode === 0 ? (
+        <Alphabet layout={opts.layout} onWords={() => setMode(1)} />
       ) : (
-        <Practice key={mode} textMode={mode === 1} opts={opts} blocked={settings} notify={notify} />
+        <Practice key={mode} textMode={mode === 2} opts={opts} blocked={settings} notify={notify} />
       )}
       {settings && (
         <Dialog title="练习设置" close={() => showSettings(false)}>
@@ -504,7 +507,7 @@ function Practice({
           </div>
         )}
       </div>
-      <Keyboard target={opts.hints && !hidden ? nextKey : ''} press={press} hit={hit} />
+      <Keyboard target={opts.hints && !hidden ? nextKey : ''} press={press} hit={hit} layout={opts.layout} />
       <div className="shortcuts">
         {!textMode && (
           <button onClick={() => say(target, true)}>

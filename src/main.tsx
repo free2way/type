@@ -7,6 +7,7 @@ import {
   FileText,
   Gamepad2,
   Gauge,
+  Hammer,
   Keyboard as Keys,
   Maximize,
   Minimize,
@@ -25,6 +26,7 @@ import { Account } from './Account'
 import { currentUser, makeStore, Store, useStore, type User } from './storage'
 import { Dialog, Importer, Library, Settings } from './Panels'
 import { Game } from './Game'
+import { MoleGame } from './MoleGame'
 import { books } from './words'
 import { defaults, example, getWords, names, size, splitText, time, type Options } from './library'
 import { tone, speak, stopSpeech } from './sound'
@@ -32,7 +34,7 @@ import '@fontsource-variable/dm-sans'
 import './style.css'
 import './keyboard.css'
 
-const modes = ['字母入门', '单词练习', '长文练习', '飞行游戏']
+const modes = ['字母入门', '单词练习', '长文练习', '飞行游戏', '打地鼠']
 const emptyHit = { code: '', bad: false }
 const zero = { correct: 0, total: 0, finished: 0 }
 function App() {
@@ -96,7 +98,7 @@ function Workspace({ user, change }: { user: User | null; change: (user: User | 
             TypePilot
           </div>
           <nav>
-            {[Keys, BookOpen, FileText, Gamepad2].map((Icon, i) => (
+            {[Keys, BookOpen, FileText, Gamepad2, Hammer].map((Icon, i) => (
               <button key={i} aria-current={i === mode ? 'page' : undefined} onClick={() => navigate(i)}>
                 <Icon />
                 {modes[i]}
@@ -161,7 +163,9 @@ function Workspace({ user, change }: { user: User | null; change: (user: User | 
           </div>
         </div>
       </header>
-      {mode === 3 ? (
+      {mode === 4 ? (
+        <MoleGame sound={opts.sound} blocked={blocked} />
+      ) : mode === 3 ? (
         <Game opts={opts} blocked={blocked} />
       ) : mode === 0 ? (
         <Alphabet layout={opts.layout} onWords={() => navigate(1)} />

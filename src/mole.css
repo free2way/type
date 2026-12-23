@@ -1,0 +1,789 @@
+.moleGame {
+  width: min(960px, 94vw, 115vh);
+  padding: clamp(12px, 2.2vh, 25px) 0 18px;
+}
+.meadowLevels,
+.meadowLevels button,
+.farmHud,
+.farmHud span,
+.farmStart,
+.farmResult > div,
+.farmAgain,
+.farmLegend,
+.farmLegend span,
+.farmKeys > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+}
+.meadowLevels {
+  margin-bottom: clamp(10px, 2vh, 20px);
+}
+.meadowLevels button {
+  font-size: 15px;
+  color: #6e645b;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 12px;
+}
+.meadowLevels b {
+  font-weight: 900;
+}
+.meadowLevels button[aria-pressed='true'] {
+  background: #fee6d6;
+  color: #bc471d;
+}
+.farm {
+  --sky: #6ed3fc;
+  --horizon: #fffbcd;
+  --distant: #8fc987;
+  --grass: #b7e66e;
+  --shade: #75bd4a;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 8/5;
+  overflow: hidden;
+  border: 5px solid #794025;
+  border-radius: 26px;
+  background: #91d35a;
+  color: #48271a;
+  box-shadow:
+    0 6px 0 #522e21,
+    0 16px 32px #69330d22;
+  user-select: none;
+}
+.farm1 {
+  --sky: #54bada;
+  --horizon: #ffef9e;
+  --distant: #85b779;
+  --grass: #d5e56f;
+  --shade: #91b943;
+}
+.farm2 {
+  --sky: #ff9583;
+  --horizon: #ffe399;
+  --distant: #bd8991;
+  --grass: #edcf61;
+  --shade: #c58643;
+}
+.farm3 {
+  --sky: #393270;
+  --horizon: #df99be;
+  --distant: #9074ad;
+  --grass: #7fbd99;
+  --shade: #38766c;
+}
+.farm .meadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.farm3 .farmClouds {
+  opacity: 0.28;
+}
+.farm3::after {
+  content: '✦';
+  position: absolute;
+  left: 6%;
+  top: 12%;
+  color: #fff9bc;
+  font-size: 2cqw;
+  z-index: -1;
+  text-shadow:
+    15cqw -4cqw,
+    22cqw -2cqw,
+    30cqw -6cqw,
+    53cqw -4cqw,
+    64cqw 0,
+    68cqw -5cqw,
+    83cqw -3cqw;
+  animation: farmTwinkle 2s ease-in-out infinite alternate;
+}
+.windBlades {
+  animation: millTurn 18s linear infinite;
+}
+.farmClouds {
+  animation: cloudGlide 12s ease-in-out infinite alternate;
+}
+.farmTitle {
+  text-align: center;
+  position: absolute;
+  inset: 3% 0 auto;
+}
+.farmTitle h1 {
+  font-size: 6.6cqw;
+  line-height: 1.14;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  margin: 0 0 1.25cqw;
+  color: #fff8da;
+  -webkit-text-stroke: 0.87cqw #67321e;
+  paint-order: stroke fill;
+  text-shadow: 0 0.55cqw #67321e;
+  transform: rotate(-3deg);
+}
+.farmTitle p,
+.farmHint {
+  margin: 0;
+  display: inline-block;
+  background: #fff6d6;
+  border: 0.23cqw solid #88502d;
+  padding: 0.6cqw 1.8cqw;
+  border-radius: 3cqw;
+  font-size: clamp(12px, 1.85cqw, 18px);
+  font-weight: 750;
+  line-height: 1.3;
+  box-shadow: 0 0.3cqw #7135154d;
+}
+.burrows {
+  position: absolute;
+  inset: 26% 14% 17%;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+}
+.moleHole {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.moleHole:nth-child(3n + 2) {
+  transform: translateY(-3%);
+}
+.farm .burrow {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  width: 70%;
+  height: auto;
+  transform: translateX(-50%);
+}
+.popUp,
+.critterClip,
+.critter {
+  position: absolute;
+  inset: 0;
+}
+.critterClip {
+  overflow: hidden;
+  border-radius: 0 0 49% 49% / 0 0 15% 15%;
+}
+.critter {
+  animation: moleRise 0.23s cubic-bezier(0.23, 1.32, 0.52, 1) both;
+  transform-origin: 50% 100%;
+}
+.farm .moleBody {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: auto;
+  height: 94%;
+  transform: translateX(-50%);
+}
+.moleEyes {
+  transform-origin: 70px 59px;
+  animation: moleBlink 3.7s infinite;
+}
+.moleHole:nth-child(even) .moleEyes {
+  animation-delay: -1.8s;
+}
+.farm.idle .critter {
+  animation: moleBob 1.8s ease-in-out infinite alternate;
+}
+.farm.idle .moleHole:nth-child(4) .critter {
+  animation-delay: -1.2s;
+}
+.moleLabel {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  transform: translateX(-50%);
+  background: #fffdf1;
+  color: #3b211e;
+  border: 0.29cqw solid #612d21;
+  border-radius: 1cqw;
+  box-shadow: 0 0.35cqw #a46231;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.05em;
+  overflow: hidden;
+  min-width: 5.3cqw;
+  padding: 0 0.36em 0.09em;
+  height: 34%;
+  font-size: 3.25cqw;
+  font-weight: 1000;
+  line-height: 1;
+}
+.moleLabel i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 10%;
+  background: #76b749;
+}
+.moleLabel .matched {
+  color: #58924f;
+}
+.moleLabel .needed:not(:only-child) {
+  color: #db4220;
+  background: #ffe8ce;
+  border-radius: 0.4cqw;
+}
+.golden .moleLabel {
+  background: #fff0a0;
+  box-shadow:
+    0 0.35cqw #c27d1e,
+    0 0 2cqw #fff379;
+}
+.waiting {
+  filter: saturate(0.6);
+  opacity: 0.72;
+}
+.fled .critter {
+  animation: moleHide 0.28s both;
+}
+.bonked .critter {
+  animation: moleHide 0.22s 0.09s both;
+}
+.farm .moleHammer {
+  position: absolute;
+  left: 42%;
+  bottom: 55%;
+  width: 59%;
+  height: auto;
+  transform-origin: 86% 84%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0.3cqw #4e251932);
+  animation: hammerSmack 0.46s both;
+}
+.farm.idle .moleHammer {
+  left: 65%;
+  bottom: 26%;
+  animation: hammerReady 1.5s infinite alternate ease-in-out;
+}
+.moleBurst {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  color: #fffcd8;
+  font-size: 6cqw;
+  line-height: 1;
+  text-shadow:
+    -5cqw 2cqw #ffda3e,
+    4cqw 3cqw #ffef79,
+    1cqw -3cqw #fff4a9;
+  animation: farmBurst 0.35s 0.07s both;
+}
+.molePoints {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  color: #fff5a1;
+  font-size: 4cqw;
+  font-weight: 1000;
+  -webkit-text-stroke: 0.65cqw #783023;
+  paint-order: stroke fill;
+  animation: moleScore 0.41s 0.08s both;
+}
+.farmStart,
+.farmAgain {
+  border: 0.32cqw solid #66351d;
+  border-radius: 3cqw;
+  font-size: clamp(15px, 2.5cqw, 25px);
+  font-weight: 800;
+  line-height: 1.3;
+  background: linear-gradient(#ff8e45, #f55326);
+  color: white;
+  padding: 1.12cqw 3.5cqw;
+  text-shadow: 0 0.18cqw #ad3f1c;
+  box-shadow:
+    inset 0 0.38cqw #ffbc6a,
+    0 0.53cqw #a63a1b,
+    0 0.8cqw #68361f,
+    0 1.3cqw 1.1cqw #6a431443;
+}
+.farm > .farmStart,
+.farmHint {
+  position: absolute;
+  left: 50%;
+  bottom: 4.2%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.farm .farmStart:hover {
+  color: white;
+  filter: brightness(1.1);
+}
+.farm .farmStart:active {
+  margin-bottom: -0.3cqw;
+  filter: brightness(0.96);
+}
+.farm.playing .burrows,
+.farm.paused .burrows,
+.farm.won .burrows,
+.farm.lost .burrows {
+  inset: 19% 13% 13%;
+}
+.farmHint {
+  bottom: 3.5%;
+  font-size: clamp(13px, 2.1cqw, 20px);
+  animation: hintJump 0.18s ease-out;
+}
+.farmHint.missed {
+  color: #ae2b1d;
+  background: #fff0df;
+  animation: hintShake 0.26s;
+}
+.farmHud {
+  position: absolute;
+  top: 4%;
+  left: 8%;
+  right: 8%;
+  justify-content: space-between;
+  padding: 1.05cqw 2.3cqw 1.65cqw;
+  border: 0.32cqw solid #743c23;
+  border-radius: 2.6cqw;
+  overflow: hidden;
+  background: #fff8e3;
+  font-size: 2.6cqw;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0.4cqw #64371647;
+}
+.farmHud span {
+  gap: 0.6cqw;
+}
+.farmHud svg,
+.farmLegend svg {
+  width: 1.06em;
+  height: 1.06em;
+  color: #bc5a2c;
+  stroke-width: 2.5;
+}
+.farmHud span:nth-child(3) svg,
+.farmLegend svg {
+  fill: #ffce43;
+}
+.farmHud .streak {
+  color: #bf4920;
+  animation: farmBounce 0.2s;
+}
+.farmHud .urgent {
+  color: #ce2b1c;
+}
+.farmHud button {
+  padding: 0.55cqw;
+  border-radius: 50%;
+  background: #ffe4b8;
+}
+.farmHud button svg {
+  fill: #a84a26;
+}
+.roundMeter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 10%;
+  background: #dbbe97;
+}
+.roundMeter div {
+  background: #f49330;
+  height: 100%;
+  transition: width 0.05s linear;
+}
+.farmOverlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #311d244d;
+  backdrop-filter: blur(3px);
+}
+.farmResult {
+  background: #fffae8;
+  padding: 3.5cqw 5cqw 4.3cqw;
+  border-radius: 3.3cqw;
+  border: 0.5cqw solid #763d26;
+  box-shadow:
+    inset 0 -0.65cqw #f6d89e,
+    0 0.8cqw #58271966;
+  text-align: center;
+  font-size: clamp(14px, 2.1cqw, 21px);
+}
+.farmResult small {
+  color: #a95329;
+  font-weight: 750;
+}
+.farmResult h2 {
+  font-size: 1.9em;
+  font-weight: 900;
+  margin: 0.25em 0;
+}
+.farmResult p {
+  margin: 0.26em 0;
+}
+.farmResult > div {
+  margin-top: 2.6cqw;
+  gap: 1.8cqw;
+}
+.farmResult button {
+  font-size: clamp(13px, 2cqw, 20px);
+  padding: 1.2cqw 2cqw;
+}
+.farmAgain {
+  background: #ffedc9;
+  color: #713e24;
+  box-shadow: 0 0.6cqw #a56038;
+  text-shadow: none;
+}
+.won .farmOverlay {
+  animation: farmReveal 0.26s 0.46s both;
+}
+.won .farmResult {
+  animation: farmBounce 0.36s 0.46s both;
+}
+.farmLegend {
+  justify-content: space-between;
+  color: #6d6253;
+  font-size: 14px;
+  margin: clamp(18px, 3vh, 32px) 6px 0;
+}
+.farmLegend span {
+  gap: 6px;
+}
+.farmKeys {
+  display: none;
+}
+.moleHole:has(.bonked) {
+  z-index: 1;
+  pointer-events: none;
+}
+.farmCelebration {
+  position: absolute;
+  top: -8%;
+  left: 0;
+  width: 100%;
+  height: 5%;
+  pointer-events: none;
+}
+.farmCelebration i {
+  position: absolute;
+  width: 1cqw;
+  height: 1.8cqw;
+  border-radius: 0.25cqw;
+  animation: confettiDrop 1.75s ease-in both;
+}
+@keyframes confettiDrop {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(6600%) rotate(600deg);
+    opacity: 0.1;
+  }
+}
+.farm.paused * {
+  animation-play-state: paused;
+}
+@keyframes millTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cloudGlide {
+  to {
+    transform: translateX(45px);
+  }
+}
+@keyframes farmTwinkle {
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes moleRise {
+  from {
+    transform: translateY(100%) scale(0.85);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes moleHide {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: scale(1.18, 0.56);
+  }
+  100% {
+    transform: translateY(110%);
+  }
+}
+@keyframes moleBob {
+  to {
+    transform: translateY(4%) scaleY(0.98);
+  }
+}
+@keyframes moleBlink {
+  0%,
+  46%,
+  51%,
+  100% {
+    transform: scaleY(1);
+  }
+  48%,
+  49% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes hammerReady {
+  from {
+    transform: rotate(4deg);
+  }
+  to {
+    transform: rotate(23deg);
+  }
+}
+@keyframes hammerSmack {
+  0% {
+    transform: translateY(-32%) rotate(58deg);
+    opacity: 0.5;
+  }
+  19%,
+  29% {
+    transform: translateY(5%) rotate(-9deg);
+    opacity: 1;
+  }
+  53% {
+    transform: translateY(-15%) rotate(19deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-26%) rotate(27deg);
+    opacity: 0;
+  }
+}
+@keyframes farmBurst {
+  0% {
+    transform: translateX(-50%) scale(0.1);
+    opacity: 0;
+  }
+  35% {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.35);
+    opacity: 0;
+  }
+}
+@keyframes moleScore {
+  0% {
+    transform: translate(-50%, 40%) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, 0) scale(1.2);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(-50%, -55%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+}
+@keyframes hintJump {
+  from {
+    transform: translate(-50%, 16%);
+  }
+}
+@keyframes hintShake {
+  25% {
+    transform: translateX(-54%);
+  }
+  70% {
+    transform: translateX(-46%);
+  }
+}
+@keyframes farmBounce {
+  from {
+    transform: scale(0.86);
+  }
+  65% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes farmReveal {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .moleGame {
+    width: min(96vw, 95vh);
+    padding: 12px 0;
+  }
+  .meadowLevels {
+    gap: 4px;
+    justify-content: space-around;
+  }
+  .meadowLevels button {
+    font-size: 13px;
+    gap: 3px;
+    padding: 7px 4px;
+  }
+  .farmLegend {
+    font-size: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .farmLegend span:last-child {
+    display: none;
+  }
+  .farmKeys {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .farmKeys > div {
+    gap: 1vw;
+  }
+  .farmKeys button {
+    width: min(8.5vw, 60px);
+    height: clamp(35px, 9vw, 48px);
+    font-size: 16px;
+    font-weight: 750;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid #d9cdbb;
+    box-shadow: 0 2px #c9bca7;
+  }
+  .farmKeys .lit {
+    background: #ffdb9f;
+    border-color: #e58030;
+    color: #8c3615;
+  }
+  .farmKeys button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+}
+@media (max-width: 580px) {
+  .meadowLevels button {
+    flex-direction: column;
+    position: relative;
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .meadowLevels span {
+    position: absolute;
+    right: 6px;
+    top: 5px;
+  }
+  .farm {
+    aspect-ratio: 1/1.08;
+    border-width: 3px;
+    border-radius: 18px;
+  }
+  .farm .meadow {
+    width: 114%;
+    left: -7%;
+  }
+  .farmTitle h1 {
+    font-size: 10cqw;
+    margin-bottom: 2cqw;
+  }
+  .farmTitle p,
+  .farmHint {
+    padding: 1cqw 2.4cqw;
+    border-width: 1.5px;
+  }
+  .farm:not(.idle) .burrows,
+  .farm.idle .burrows {
+    left: 2%;
+    right: 2%;
+  }
+  .farm .burrow {
+    width: 90%;
+    bottom: 0;
+  }
+  .moleLabel {
+    font-size: 5.3cqw;
+    border-width: 1.7px;
+    border-radius: 1.6cqw;
+    min-width: 9cqw;
+  }
+  .farm .moleHammer {
+    width: 76%;
+    bottom: 56%;
+  }
+  .farm.idle .moleHammer {
+    bottom: 32%;
+    left: 72%;
+  }
+  .farmStart,
+  .farmResult button {
+    padding: 2cqw 5cqw;
+    border-radius: 6cqw;
+    border-width: 2px;
+  }
+  .farmResult button {
+    padding: 2cqw 2.5cqw;
+    gap: 4px;
+  }
+  .farmResult {
+    padding: 5cqw 5cqw 6cqw;
+  }
+  .farmResult > div {
+    margin-top: 4cqw;
+    gap: 2.5cqw;
+  }
+  .farmHud {
+    left: 3%;
+    right: 3%;
+    gap: 1cqw;
+    font-size: 4.1cqw;
+    padding: 1.5cqw 2cqw 2.5cqw;
+  }
+  .farmHud button {
+    padding: 1.5cqw;
+  }
+  .molePoints {
+    font-size: 7cqw;
+    -webkit-text-stroke: 1cqw #692416;
+  }
+  .farmHint {
+    bottom: 3%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .farm * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .bonked .critter,
+  .fled .critter {
+    visibility: hidden;
+  }
+  .molePoints {
+    transform: translateX(-50%);
+  }
+}

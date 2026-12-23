@@ -74,6 +74,8 @@ const guestKeys = [
   'textSession',
   'level',
   'wins',
+  'moleLevel',
+  'moleRecords',
 ]
 
 export async function signIn(

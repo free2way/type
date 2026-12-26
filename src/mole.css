@@ -787,3 +787,121 @@
     transform: translateX(-50%);
   }
 }
+.farm4 {
+  --sky: #7cb4e1;
+  --horizon: #eff8ff;
+  --distant: #b6cfec;
+  --hill: #79afd2;
+  --grass: #e2f5ff;
+  --shade: #7ac2dc;
+}
+.farm5 {
+  --sky: #171b53;
+  --horizon: #65c5c6;
+  --distant: #7673bc;
+  --hill: #4a528e;
+  --grass: #9586cc;
+  --shade: #4c4485;
+}
+.farm5 .farmClouds {
+  opacity: 0.14;
+}
+.farm4 use[href='#farmTuft'],
+.farm4 use[href='#farmBloom'],
+.farm5 use[href='#farmBloom'],
+.farm5 use[href='#farmTuft'] {
+  filter: hue-rotate(142deg) saturate(0.7);
+}
+.farmBalloon {
+  animation: balloonLift 5s ease-in-out infinite alternate;
+}
+.rolling {
+  animation: crossing 16s linear infinite;
+}
+.aurora {
+  animation: farmTwinkle 4s ease-in-out infinite alternate;
+}
+.farmWeather circle {
+  animation: glimmer 3s ease-in-out infinite alternate;
+}
+.weather4 circle,
+.weather2 circle {
+  animation: falling 6s linear infinite;
+}
+.farmResult .reviewBtn {
+  margin: 1.5cqw auto;
+  font-size: clamp(12px, 1.6cqw, 16px);
+  padding: 7px 16px;
+}
+.farmResult dialog {
+  text-align: left;
+}
+.farmResult dialog button {
+  padding: 0;
+}
+.farmResult .rehearse p {
+  margin: 12px auto;
+}
+.farmResult dialog .primary {
+  padding: 10px 16px;
+}
+@keyframes balloonLift {
+  to {
+    transform: translate(743px, 41px);
+  }
+}
+@keyframes crossing {
+  from {
+    transform: translateX(-185px);
+  }
+  to {
+    transform: translateX(960px);
+  }
+}
+@keyframes glimmer {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.85;
+    transform: translate(8px, -24px);
+  }
+}
+@keyframes falling {
+  from {
+    transform: translate(-15px, -75px);
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 0.89;
+  }
+  to {
+    transform: translate(35px, 130px);
+    opacity: 0;
+  }
+}
+.farm {
+  --signWidth: 24cqw;
+}
+.critterClip {
+  border-radius: 0 0 18% 18% / 0 0 8% 8%;
+}
+.farm.idle .moleHammer {
+  width: 48%;
+  left: 70%;
+  bottom: 21%;
+}
+@media (max-width: 580px) {
+  .farm {
+    --signWidth: 33cqw;
+  }
+  .farm.idle .moleHammer {
+    width: 59%;
+    left: 72%;
+    bottom: 22%;
+  }
+  .farmTitle p {
+    font-size: clamp(10px, 3.1cqw, 12px);
+  }
+}

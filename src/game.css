@@ -185,3 +185,539 @@ canvas {
     font-size: 8cqw;
   }
 }
+.gameMenu {
+  background: radial-gradient(ellipse 49% 51% at center, #0c1c35de, #101a328c 52%, #10183315 100%);
+}
+.gameMenu .reviewBtn {
+  background: #223848;
+  box-shadow:
+    0 4px 0 #172132,
+    0 7px 0 #172232;
+  color: #fff2c4;
+}
+.gameMenu .reviewBtn:hover {
+  color: white;
+  background: #364d62;
+}
+.gameMenu h1 {
+  font-size: 6.8cqw;
+}
+.gameMenu p {
+  font-size: clamp(11px, 1.88cqw, 18px);
+}
+.arcade .controls {
+  margin-top: 2.7vh;
+}
+.gameMenu dialog {
+  text-shadow: none;
+  text-align: left;
+}
+.gameMenu dialog button {
+  box-shadow: none;
+  color: var(--ink);
+  padding: 0;
+}
+.gameMenu dialog button.icon {
+  background: transparent;
+}
+.gameMenu dialog button.primary {
+  padding: 10px 14px;
+  color: white;
+}
+@media (max-width: 560px) {
+  .hud .combo {
+    display: none;
+  }
+  .gameMenu h1 {
+    font-size: 7cqw;
+  }
+  .gameMenu p {
+    margin-bottom: 2cqw;
+  }
+  .gameMenu .mission {
+    font-size: 10px;
+  }
+}
+.targetStrip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-basis: 100%;
+  min-height: 24px;
+  font: 650 15px monospace;
+}
+.targetStrip s {
+  color: #aaa096;
+  text-decoration: none;
+}
+.targetStrip b {
+  color: #ce4b23;
+}
+@media (max-width: 560px) {
+  .gameMenu {
+    padding-top: 2cqw;
+  }
+  .gameMenu h1 {
+    margin-top: 1.5cqw;
+  }
+  .gameMenu p {
+    font-size: 10px;
+  }
+  .gameMenu dialog p {
+    font-size: 14px;
+  }
+  .controls .mobileFire {
+    margin-top: -5px;
+  }
+}
+main.arcade {
+  padding-top: clamp(12px, 2vh, 22px);
+  width: min(94vw, 950px, 100vh);
+}
+.flightTools,
+.fireModes,
+.flightTools button,
+.repeatTarget,
+.wallet,
+.airframe,
+.airframe button,
+.earKeys > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.flightTools {
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: clamp(8px, 1.4vh, 17px);
+}
+.fireModes {
+  border-radius: 11px;
+  padding: 4px;
+  background: #eeeae1;
+  gap: 2px;
+}
+.fireModes button,
+.garageBtn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: #73695f;
+}
+.fireModes button[aria-pressed='true'] {
+  background: #fffefa;
+  color: var(--ink);
+  box-shadow: 0 2px 4px #46321b14;
+}
+.garageBtn i {
+  height: 15px;
+  width: 1px;
+  background: #d9d2c5;
+  margin: 0 6px;
+}
+.garageBtn svg:first-child,
+.wallet svg {
+  color: #ce8617;
+}
+.garageBtn {
+  padding-right: 0;
+}
+.garageBtn svg:last-child,
+.repeatTarget {
+  color: var(--orange);
+}
+.garageBtn:hover {
+  color: var(--ink);
+}
+.wallet {
+  font-size: 15px;
+  color: #96511b;
+  font-weight: 650;
+  margin-bottom: 14px;
+}
+.airframe {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin-bottom: 9px;
+  gap: 20px;
+}
+.airframe canvas {
+  width: 74px;
+  flex: none;
+}
+.airframe h3 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+.airframe p {
+  font-size: 13px;
+  color: #716a62;
+  margin: 0;
+}
+.airframe button {
+  margin-left: auto;
+  white-space: nowrap;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #f7e7d9;
+  color: #c9481b;
+  font-size: 14px;
+  font-weight: 600;
+}
+.selectedPlane {
+  background: #f4f1e8;
+  border-color: #d7cbb4;
+}
+.selectedPlane button {
+  background: transparent;
+  opacity: 1;
+  color: #48805b;
+}
+.earKeys {
+  width: 100%;
+}
+.earKeys > div {
+  justify-content: center;
+  margin: 0 0 5px;
+  gap: 3px;
+}
+.earKeys > div button {
+  width: min(8.4vw, 46px);
+  padding: 11px 1px;
+  background: #eeeae1;
+  color: #37312e;
+}
+@media (max-width: 580px) {
+  .flightTools {
+    font-size: 12px;
+  }
+  .fireModes button,
+  .garageBtn {
+    padding: 6px;
+    gap: 4px;
+  }
+  .garageBtn svg:last-child {
+    display: none;
+  }
+  .garageBtn i {
+    margin: 0 2px;
+  }
+  .airframe {
+    padding: 10px;
+    gap: 8px;
+  }
+  .airframe button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .airframe canvas {
+    width: 48px;
+  }
+  .airframe p {
+    font-size: 12px;
+  }
+  .airframe h3 {
+    font-size: 15px;
+  }
+  .arcade .controls {
+    gap: 11px;
+  }
+}
+main.arcade {
+  width: min(96vw, 1060px, 105vh);
+}
+.painted .screen canvas {
+  image-rendering: auto;
+}
+.painted .screen:after {
+  display: none;
+}
+.flightTools {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.flightTools .manual {
+  margin-left: auto;
+  color: #6c6156;
+  padding: 6px;
+}
+.flightTools .garageBtn {
+  padding-left: 2px;
+}
+.choices {
+  display: flex;
+  gap: 6px;
+}
+.choices select {
+  padding: 8px 5px;
+  font: inherit;
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: #5c534a;
+  cursor: pointer;
+}
+.choices select:hover,
+.manual:hover {
+  background: #eeeae1;
+}
+.mapList {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.mapList button {
+  display: block;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  isolation: isolate;
+  height: clamp(51px, 7.5vh, 82px);
+  background: #183140;
+  color: white;
+}
+.mapList button[aria-pressed='true'] {
+  outline: 3px solid var(--orange);
+  outline-offset: 1px;
+}
+.mapList button:disabled {
+  opacity: 0.64;
+}
+.mapList img,
+.mapList button:after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.25s ease;
+}
+.mapList button:after {
+  content: '';
+  background: linear-gradient(#0b192956, transparent 33%, #061628dd);
+  z-index: -1;
+}
+.mapList button:hover img {
+  transform: scale(1.14);
+}
+.mapList b,
+.mapList span,
+.mapList svg {
+  position: absolute;
+  text-shadow: 0 1px 3px #142238;
+}
+.mapList b {
+  left: 6px;
+  top: 4px;
+  font: 700 12px monospace;
+}
+.mapList span {
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 600;
+}
+.mapList svg {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  right: 4px;
+  top: 4px;
+  background: #228562;
+}
+.guide {
+  max-height: 65vh;
+  overflow: auto;
+}
+.guide h3 {
+  margin: 14px 0 4px;
+  font-size: 16px;
+}
+.guide p {
+  margin: 4px 0;
+  color: #72665c;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.buff {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  background: #102237dc;
+  color: #afffe5;
+  padding: 5px 9px;
+  font-weight: 650;
+  font-size: clamp(10px, 1.9cqw, 15px);
+  border-radius: 6px;
+  max-width: 29%;
+}
+.gameMenu.won {
+  animation: clear-in 0.86s ease-out both;
+}
+@keyframes clear-in {
+  0%,
+  35% {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.arcade .controls {
+  gap: clamp(9px, 1.6vw, 23px);
+  margin: 18px 0 14px;
+}
+.useBomb {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ca5128;
+}
+.painted .gameMenu {
+  background: radial-gradient(ellipse 46% 53% at 50% 48%, #07172dd4, #0617286b 52%, #141e300e 100%);
+}
+@media (max-width: 850px), (max-height: 730px) {
+  .flightTools {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .flightTools .fireModes button {
+    padding: 6px;
+  }
+  .choices select {
+    font-size: 12px;
+    padding: 6px 1px;
+  }
+  .mapList {
+    gap: 6px;
+  }
+  .mapList span {
+    font-size: 11px;
+  }
+  .arcade .controls {
+    font-size: 12px;
+  }
+}
+@media (max-width: 745px), (max-height: 625px) and (max-width: 1000px) {
+  main.arcade {
+    width: 94vw;
+  }
+  .flightTools {
+    flex-wrap: wrap;
+  }
+  .choices {
+    order: 4;
+    flex-basis: 100%;
+    justify-content: space-around;
+  }
+  .mapList {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .mapList button {
+    height: 46px;
+  }
+  .mapList span {
+    font-size: 12px;
+    bottom: 4px;
+  }
+  .mapList b {
+    font-size: 10px;
+  }
+  .garageBtn {
+    font-size: 11px;
+  }
+  .arcade .controls {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .fireModes svg {
+    display: none;
+  }
+  .flightTools .manual {
+    padding: 3px;
+  }
+  .mapList span {
+    font-size: 10px;
+  }
+}
+.pilotBadges {
+  margin: 0 0 15px;
+  color: #5c554c;
+  font-size: 14px;
+}
+.pilotBadges summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.pilotBadges div,
+.pilotBadges button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.pilotBadges div {
+  margin-top: 12px;
+}
+.pilotBadges span,
+.pilotBadges button {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #ece9e3;
+  color: #837c71;
+  font-size: 13px;
+}
+.pilotBadges .earned,
+.pilotBadges button[aria-pressed='true'] {
+  background: #ffe7d5;
+  color: #b74315;
+}
+.pilotBadges i {
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+}
+.pilotBadges p.note {
+  margin: 10px 0;
+}
+@media (min-width: 746px) and (max-height: 870px) {
+  main.arcade {
+    width: min(96vw, max(716px, calc(142vh - 344px)));
+    padding-top: 12px;
+  }
+  main.arcade .mapList button {
+    height: clamp(46px, 7vh, 60px);
+  }
+  .arcade .controls {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 745px) {
+  .buff {
+    max-width: 24%;
+    font-size: 9px;
+    line-height: 1.3;
+    padding: 3px 5px;
+    left: 3px;
+    top: 3px;
+  }
+}
+
+.mobileGloss {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: center;
+  font-weight: 600;
+}

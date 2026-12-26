@@ -1,43 +1,5 @@
-export const meadows = [
-  {
-    name: '新芽草地',
-    skill: '基准键',
-    pool: [...'FJDKSLAGH'],
-    seconds: 45,
-    goal: 10,
-    life: 4600,
-    count: 1,
-  },
-  {
-    name: '果园追击',
-    skill: '全部字母',
-    pool: [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],
-    seconds: 40,
-    goal: 16,
-    life: 3800,
-    count: 2,
-  },
-  {
-    name: '双键山丘',
-    skill: '双字母组合',
-    pool: 'TH HE IN ER AN RE ON AT EN ND TI ES OR TE OF ED IS IT AL AR ST TO NT NG EA OU'.split(' '),
-    seconds: 45,
-    goal: 12,
-    life: 4600,
-    count: 2,
-  },
-  {
-    name: '星光农场',
-    skill: '短单词',
-    pool: 'SUN BEE HAY PEAR TREE BIRD CORN SEED POND LEAF APPLE GRASS DAISY RAIN WORM MINT FOX NUT ROSE FARM ROOT CLOUD BEAN PLUM PIG DUCK WIND'.split(
-      ' ',
-    ),
-    seconds: 60,
-    goal: 10,
-    life: 6500,
-    count: 2,
-  },
-]
+import { lessons, deck, meanings } from './course'
+export const meadows = lessons
 export type MoleSound =
   | 'pop'
   | 'tap'
@@ -54,6 +16,7 @@ export type Mole = {
   word: string
   typed: number
   gold: boolean
+  life: number
   left: number
   points: number
 }
@@ -71,6 +34,7 @@ export function initialRound(level: number) {
     moles: [] as Mole[],
     feedback: '',
     missed: false,
+    review: [] as string[],
     feedbackId: 0,
   }
 }
@@ -85,15 +49,19 @@ export function createRound(
   level: number,
   render: (state: Round) => void,
   sound: (cue: MoleSound) => void,
+  answer: (word: string, correct: boolean) => void,
 ) {
   const stage = meadows[level]
   let state = initialRound(level)
   let last = 0,
     serial = 0,
     lastHole = -1,
-    lastWord = '',
     messageTime = 0
   let bag: string[] = []
+  function remember(word: string) {
+    answer(word, false)
+    if (!state.review.includes(word)) state.review = [...state.review, word]
+  }
   function publish() {
     render({ ...state, moles: state.moles.map((m) => ({ ...m })) })
   }
@@ -107,12 +75,10 @@ export function createRound(
     const holes = Array.from({ length: 9 }, (_, i) => i).filter(
       (i) => i !== lastHole && !state.moles.some((m) => m.hole === i),
     )
-    const available = (word: string) =>
-      word !== lastWord && !state.moles.some((m) => m.word[0] === word[0])
-    if (!bag.some(available)) bag = [...stage.pool]
-    const word = pick(bag.filter(available))
-    bag.splice(bag.indexOf(word), 1)
-    lastWord = word
+    const index = bag.findIndex((word) => !state.moles.some((m) => !m.points && m.word[0] === word[0]))
+    if (index === -1) return false
+    const word = bag.splice(index, 1)[0]
+    const life = stage.life + (word.length - 1) * [0, 0, 900, 750, 650, 550][level]
     lastHole = pick(holes)
     serial++
     state.moles.push({
@@ -121,9 +87,11 @@ export function createRound(
       word,
       typed: 0,
       gold: serial % 5 === 0,
-      left: stage.life,
+      life,
+      left: life,
       points: 0,
     })
+    return true
   }
   function advance() {
     if (state.status !== 'playing') return
@@ -132,6 +100,7 @@ export function createRound(
     last = now
     state.remaining = Math.max(0, state.remaining - dt)
     if (!state.remaining) {
+      for (const m of state.moles) if (!m.points) remember(m.word)
       state.status = 'lost'
       sound('timeout')
       return
@@ -143,6 +112,8 @@ export function createRound(
       if (locked && m !== locked && !m.points) continue
       m.left -= dt
       if (m.left <= 0 && !m.points) {
+        remember(m.word)
+        bag.push(m.word)
         m.points = -1
         m.left = 320
         state.combo = 0
@@ -151,18 +122,15 @@ export function createRound(
       }
     }
     state.moles = state.moles.filter((m) => m.left > 0)
-    if (state.moles.length < stage.count) {
-      while (state.moles.length < stage.count) spawn()
-      sound('pop')
-    }
+    if (state.moles.length < stage.count && spawn()) sound('pop')
   }
   function start() {
     if (state.status === 'playing') return
     if (state.status !== 'paused') {
       state = initialRound(level)
       serial = 0
-      bag = []
-      while (state.moles.length < stage.count) spawn()
+      bag = deck(level)
+      for (let i = 0; i < stage.count; i++) spawn()
     }
     state.status = 'playing'
     last = performance.now()
@@ -185,6 +153,7 @@ export function createRound(
     state.keys++
     if (!mole || mole.word[mole.typed] !== letter) {
       state.combo = 0
+      remember((mole ?? active[0]).word)
       state.errors++
       feedback(letter + ' 没打中，再试一次', true)
       sound('oops')
@@ -194,12 +163,22 @@ export function createRound(
     } else {
       state.combo++
       state.bestCombo = Math.max(state.bestCombo, state.combo)
+      answer(mole.word, true)
       state.hits++
       mole.points = (100 + Math.min(10, state.combo - 1) * 10) * (mole.gold ? 2 : 1)
       mole.left = 500
       state.score += mole.points
       const chain = state.combo % 5 === 0
-      feedback(mole.gold ? '金色地鼠！双倍得分' : chain ? state.combo + ' 连击！' : '打中了！')
+      const cn = meanings.get(mole.word)
+      feedback(
+        cn
+          ? mole.word + ' · ' + cn
+          : mole.gold
+            ? '金色地鼠！双倍得分'
+            : chain
+              ? state.combo + ' 连击！'
+              : '打中了！',
+      )
       sound(mole.gold ? 'gold' : chain ? 'combo' : 'whack')
       if (state.hits === stage.goal) {
         state.status = 'won'

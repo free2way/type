@@ -3,8 +3,10 @@ import { Clock3, Pause, Play, RotateCcw, Star, Target } from './icons'
 import { Burrow, Critter, Mallet, Meadow } from './Meadow'
 import { createRound, initialRound, meadows, type Mole } from './moleRound'
 import { moleSound } from './sound'
+import { useTraining } from './training'
 import { useStore } from './storage'
 import './mole.css'
+import { Stages, Review } from './GameTools'
 
 type RecordBook = ({ best: number; cleared: boolean } | null)[]
 type Props = { sound: boolean; blocked: boolean }
@@ -32,12 +34,12 @@ export function MoleGame(props: Props) {
 }
 
 function preview(level: number) {
-  const words = [
-    ['F', 'J', 'D'],
-    ['Q', 'B', 'Y'],
-    ['TH', 'IN', 'ER'],
-    ['BEE', 'LEAF', 'SUN'],
-  ][level]
+  const words =
+    level < 2
+      ? level === 0
+        ? ['F', 'J', 'D']
+        : ['Q', 'B', 'Y']
+      : [meadows[level].pool[1], 'A', meadows[level].pool[0]]
   return [1, 3, 8].map(
     (hole, i): Mole => ({
       id: -i - 1,
@@ -45,6 +47,7 @@ function preview(level: number) {
       word: words[i],
       typed: 0,
       gold: i === 2,
+      life: 1,
       left: 1,
       points: 0,
     }),
@@ -64,14 +67,20 @@ function MoleBoard({
   select: (index: number) => void
   record: (points: number, won: boolean) => void
 }) {
+  const train = useTraining()
   const stage = meadows[level]
   const [state, set] = useState(() => initialRound(level))
   const audio = useRef(sound)
   audio.current = sound
   const [engine] = useState(() =>
-    createRound(level, set, (cue) => {
-      if (audio.current) moleSound(cue)
-    }),
+    createRound(
+      level,
+      set,
+      (cue) => {
+        if (audio.current) moleSound(cue)
+      },
+      train.study,
+    ),
   )
   const { status, hits, remaining, score, combo, bestCombo, keys, errors, feedback, feedbackId } = state
   const idle = status === 'idle'
@@ -138,21 +147,15 @@ function MoleBoard({
   }, [engine, blocked, playing, paused, next])
   return (
     <main className="moleGame">
-      <div className="meadowLevels" aria-label="打地鼠关卡">
-        {meadows.map((item, i) => (
-          <button
-            key={i}
-            disabled={playing && i !== level}
-            aria-pressed={level === i}
-            onClick={() => select(i)}
-          >
-            <b>0{i + 1}</b> {item.name}
-            {records[i]?.cleared && <span aria-label="已通关">✓</span>}
-          </button>
-        ))}
-      </div>
+      <Stages
+        mode="farm"
+        level={level}
+        playing={playing}
+        select={select}
+        cleared={(i) => !!records[i]?.cleared}
+      />
       <section className={'farm farm' + level + ' ' + status} aria-label="键盘打地鼠">
-        <Meadow />
+        <Meadow level={level} />
         {idle ? (
           <div className="farmTitle">
             <h1>打地鼠</h1>
@@ -204,7 +207,15 @@ function MoleBoard({
                     <div className="critterClip">
                       <div className="critter">
                         <Critter gold={mole.gold} />
-                        <div className="moleLabel" aria-label={mole.word}>
+                        <div
+                          className="moleLabel"
+                          style={
+                            mole.word.length > 5
+                              ? { fontSize: 'calc(var(--signWidth) / ' + (mole.word.length + 1) + ')' }
+                              : undefined
+                          }
+                          aria-label={mole.word}
+                        >
                           {[...mole.word].map((ch, i) => (
                             <span
                               key={i}
@@ -216,7 +227,7 @@ function MoleBoard({
                           {!idle && !mole.points && (
                             <i
                               style={{
-                                width: (100 * mole.left) / stage.life + '%',
+                                width: (100 * mole.left) / mole.life + '%',
                                 background: mole.left < 1250 ? '#e75433' : undefined,
                               }}
                             />
@@ -224,7 +235,7 @@ function MoleBoard({
                         </div>
                       </div>
                     </div>
-                    {(mole.points > 0 || (idle && hole === 1)) && <Mallet />}
+                    {(mole.points > 0 || (idle && hole === 3)) && <Mallet />}
                     {mole.points > 0 && (
                       <>
                         <div className="moleBurst" aria-hidden="true">
@@ -274,7 +285,7 @@ function MoleBoard({
             )}
             <div className="farmResult">
               <small>
-                第 {level + 1} 关　·　{stage.name}
+                第 {level + 1} 关　·　{stage.farm}
               </small>
               <h2>{paused ? '已暂停' : won ? (last ? '丰收成功！' : '过关啦！') : '时间到！'}</h2>
               <p>
@@ -286,6 +297,7 @@ function MoleBoard({
                   {keys ? Math.round(((keys - errors) * 100) / keys) : 0}%
                 </p>
               )}
+              {ended && <Review missed={state.review} sound={sound} />}
               <div>
                 <button className="farmAgain" onClick={next ? engine.start : engine.reset}>
                   <RotateCcw />

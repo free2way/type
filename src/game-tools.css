@@ -1,0 +1,126 @@
+main .course {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: clamp(10px, 1.8vh, 20px);
+}
+main .course button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  padding: 8px 4px;
+  font-size: clamp(12px, 1.1vw, 15px);
+  font-weight: 650;
+  line-height: 1.2;
+  border-radius: 10px;
+  color: #665e55;
+  white-space: nowrap;
+}
+main .course button[aria-pressed='true'] {
+  color: #bc471d;
+  background: #fee6d6;
+}
+main .course button b {
+  font-size: 1.24em;
+  letter-spacing: -0.04em;
+  font-weight: 850;
+}
+main .course button span {
+  position: static;
+  text-align: left;
+}
+main .course button small {
+  display: block;
+  font-size: 11px;
+  font-weight: 520;
+  opacity: 0.85;
+  margin-top: 3px;
+  letter-spacing: 0.025em;
+}
+main .course button svg {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 13px;
+  height: 13px;
+  stroke-width: 3;
+  color: #28825a;
+}
+.reviewBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #fff1ce;
+  color: #533019;
+  font-size: clamp(12px, 1.75cqw, 16px);
+  padding: 1.1cqw 2cqw;
+  border-radius: 3cqw;
+  font-weight: 700;
+}
+.rehearse {
+  text-align: center;
+}
+.rehearse h3 {
+  font-size: min(8vw, 36px);
+  margin: 15px 0;
+}
+.rehearse span {
+  color: var(--orange);
+}
+.rehearse b {
+  border-bottom: 3px solid var(--orange);
+}
+.rehearse b.error {
+  background: #ffd3be;
+}
+.rehearse p {
+  color: #726355;
+}
+.rehearse div {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.rehearse div button {
+  background: #eae5d9;
+  border-radius: 8px;
+  font-size: 17px;
+  width: 38px;
+  height: 39px;
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  main .course {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  main .course button {
+    flex-direction: row;
+    gap: 6px;
+    padding: 5px;
+  }
+  main .course button small {
+    font-size: 10px;
+    margin-top: 1px;
+  }
+}
+.rehearse .gloss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+main .rehearse button.sayAgain {
+  color: var(--orange);
+  padding: 4px;
+  background: none;
+  box-shadow: none;
+  border-radius: 6px;
+}
+main .rehearse button.sayAgain:hover {
+  background: #f9ebdd;
+}

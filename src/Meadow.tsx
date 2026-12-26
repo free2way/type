@@ -1,7 +1,8 @@
+import { EdgeTrees, Horizon, Weather } from './Landmarks'
 import { memo } from 'react'
 
 // SVG scenery and sprites stay inside the offline build.
-export const Meadow = memo(function Meadow() {
+export const Meadow = memo(function Meadow({ level }: { level: number }) {
   return (
     <svg className="meadow" viewBox="0 0 960 600" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -97,25 +98,28 @@ export const Meadow = memo(function Meadow() {
         d="M0 113Q66 79 185 125Q268 62 381 132Q504 60 624 129Q735 51 874 128L960 100V205H0Z"
         fill="var(--distant)"
       />
-      <path d="M0 129Q142 84 317 142Q490 114 627 146Q831 80 960 110V210H0Z" fill="#689942" />
-      <g transform="translate(164 85)">
-        <path d="M-20 0L-32 78H32L20 0Z" fill="#fff0c2" stroke="#e8aa65" strokeWidth="3" />
-        <path d="M-32 2L-7-23Q0-28 6-23L32 2V8H-32Z" fill="#d85636" />
-        <path d="M-10 75V55A10 10 0 0 1 10 55V75M-5 33V20H5V33" fill="#894634" />
-        <g className="windBlades">
-          {[0, 90, 180, 270].map((a) => (
-            <path
-              key={a}
-              transform={'rotate(' + a + ')'}
-              d="M-2 0V-57H14V-17H2V0Z"
-              fill="#fff9dd"
-              stroke="#a95a38"
-              strokeWidth="3"
-            />
-          ))}
-          <circle r="8" fill="#ae4c32" stroke="#ffe09a" strokeWidth="3" />
+      <path d="M0 129Q142 84 317 142Q490 114 627 146Q831 80 960 110V210H0Z" fill="var(--hill,#689942)" />
+      <Horizon level={level} />
+      {(level === 0 || level === 2) && (
+        <g transform="translate(164 85)">
+          <path d="M-20 0L-32 78H32L20 0Z" fill="#fff0c2" stroke="#e8aa65" strokeWidth="3" />
+          <path d="M-32 2L-7-23Q0-28 6-23L32 2V8H-32Z" fill="#d85636" />
+          <path d="M-10 75V55A10 10 0 0 1 10 55V75M-5 33V20H5V33" fill="#894634" />
+          <g className="windBlades">
+            {[0, 90, 180, 270].map((a) => (
+              <path
+                key={a}
+                transform={'rotate(' + a + ')'}
+                d="M-2 0V-57H14V-17H2V0Z"
+                fill="#fff9dd"
+                stroke="#a95a38"
+                strokeWidth="3"
+              />
+            ))}
+            <circle r="8" fill="#ae4c32" stroke="#ffe09a" strokeWidth="3" />
+          </g>
         </g>
-      </g>
+      )}
       <path d="M0 145Q480 121 960 145V600H0Z" fill="url(#farmGrass)" />
       <path
         d="M0 240Q470 85 960 224M0 415Q430 245 960 369M0 600Q500 420 960 557"
@@ -126,9 +130,7 @@ export const Meadow = memo(function Meadow() {
       />
       <use href="#farmFence" transform="translate(-13 208) rotate(-6) scale(.95)" />
       <use href="#farmFence" transform="translate(725 180) rotate(6)" />
-      <use href="#farmTree" transform="translate(44 200) scale(1.2)" />
-      <use href="#farmTree" transform="translate(845 165) scale(.63)" />
-      <use href="#farmTree" transform="translate(919 211) scale(1.3)" />
+      <EdgeTrees level={level} />
       {Array.from({ length: 57 }, (_, i) => (
         <use
           key={i}
@@ -177,6 +179,7 @@ export const Meadow = memo(function Meadow() {
           transform={'translate(' + x + ' ' + y + ') scale(' + (0.57 + (i % 4) * 0.18) + ')'}
         />
       ))}
+      <Weather level={level} />
     </svg>
   )
 })

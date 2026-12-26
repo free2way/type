@@ -74,6 +74,13 @@ const guestKeys = [
   'textSession',
   'level',
   'wins',
+  'flightBest',
+  'flightPrefs',
+  'flightStats',
+  'training',
+  'listening',
+  'listeningWins',
+  'listeningBest',
   'moleLevel',
   'moleRecords',
 ]

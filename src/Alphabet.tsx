@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, RotateCcw } from './icons'
+import { useTraining } from './training'
 import { Keyboard } from './Keyboard'
 import type { KeyboardLayout } from './library'
 import { useStore } from './storage'
@@ -53,6 +54,7 @@ type Progress = { stage: number; index: number }
 const initialProgress: Progress = { stage: 0, index: 0 }
 
 export function Alphabet({ layout, onWords }: { layout: KeyboardLayout; onWords: () => void }) {
+  const train = useTraining()
   const { read, save } = useStore()
   const [saved] = useState(() => read<Progress>('alphabet', initialProgress))
   const [stageIndex, setStage] = useState(() => Math.max(0, Math.min(stages.length - 1, saved.stage)))
@@ -74,6 +76,8 @@ export function Alphabet({ layout, onWords }: { layout: KeyboardLayout; onWords:
     if (complete || key.length !== 1) return
     const bad = key.toLowerCase() !== letter
     setHit({ code, bad })
+    if (bad) train.mistake(letter)
+    else train.activity()
     if (bad) return
     const nextIndex = index + 1
     if (nextIndex < stage.letters.length) {
@@ -140,17 +144,33 @@ export function Alphabet({ layout, onWords }: { layout: KeyboardLayout; onWords:
         <div className="handMap">
           <div className="handGroup leftHand">
             <strong>左手</strong>
-            <span><b>小指</b> Q · A · Z</span>
-            <span><b>无名指</b> W · S · X</span>
-            <span><b>中指</b> E · D · C</span>
-            <span><b>食指</b> R · F · V · T · G · B</span>
+            <span>
+              <b>小指</b> Q · A · Z
+            </span>
+            <span>
+              <b>无名指</b> W · S · X
+            </span>
+            <span>
+              <b>中指</b> E · D · C
+            </span>
+            <span>
+              <b>食指</b> R · F · V · T · G · B
+            </span>
           </div>
           <div className="handGroup rightHand">
             <strong>右手</strong>
-            <span><b>食指</b> Y · H · N · U · J · M</span>
-            <span><b>中指</b> I · K</span>
-            <span><b>无名指</b> O · L</span>
-            <span><b>小指</b> P</span>
+            <span>
+              <b>食指</b> Y · H · N · U · J · M
+            </span>
+            <span>
+              <b>中指</b> I · K
+            </span>
+            <span>
+              <b>无名指</b> O · L
+            </span>
+            <span>
+              <b>小指</b> P
+            </span>
           </div>
         </div>
         <small className="thumbHint">空格键通常由任意一侧拇指轻按。</small>
@@ -161,7 +181,7 @@ export function Alphabet({ layout, onWords }: { layout: KeyboardLayout; onWords:
           <span>{complete ? '26 / 26' : `${globalIndex + 1} / 26`}</span>
         </div>
         <div className="letterTrack" aria-hidden="true">
-          <span style={{ width: `${(complete ? 26 : globalIndex) / 26 * 100}%` }} />
+          <span style={{ width: `${((complete ? 26 : globalIndex) / 26) * 100}%` }} />
         </div>
         {complete ? (
           <div className="lessonComplete">
@@ -177,8 +197,12 @@ export function Alphabet({ layout, onWords }: { layout: KeyboardLayout; onWords:
             <div className="letterTile" aria-label={`目标字母 ${letter.toUpperCase()}`}>
               {letter.toUpperCase()}
             </div>
-            <h2>找到 <strong>{letter.toUpperCase()}</strong> 键</h2>
-            <p><strong>{fingers[letter]}</strong> · 按一下这个字母，然后回到基准键</p>
+            <h2>
+              找到 <strong>{letter.toUpperCase()}</strong> 键
+            </h2>
+            <p>
+              <strong>{fingers[letter]}</strong> · 按一下这个字母，然后回到基准键
+            </p>
           </div>
         )}
         <div className="lessonTip">

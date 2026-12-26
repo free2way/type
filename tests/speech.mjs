@@ -19,7 +19,21 @@ for (const engine of [chromium]) {
       }
     })
     await p.locator('.listen').click()
-    await p.waitForTimeout(2200)
+    await p.waitForFunction(() => window.log.some(([kind]) => kind === 'end'), null, { timeout: 6000 })
+    await p.locator('nav').getByText('飞行游戏').click()
+    await p.getByText('听音射击').click()
+    await p.getByText('开始游戏').click()
+    await p.waitForFunction(
+      () => window.log.some(([kind, , word]) => kind === 'end' && word === 'F'),
+      null,
+      { timeout: 6000 },
+    )
+    await p.keyboard.press('f')
+    await p.waitForFunction(
+      () => window.log.some(([kind, , word]) => kind === 'end' && word === 'J'),
+      null,
+      { timeout: 6000 },
+    )
     console.log(
       engine.name(),
       await p.evaluate(() => ({ voices: speechSynthesis.getVoices().length, events: window.log })),

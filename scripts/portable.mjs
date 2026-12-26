@@ -27,6 +27,7 @@ let html = read('dist/index.html')
     /<link rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/,
     (_, path) => '<style>' + read(join('dist', path)) + '</style>',
   )
+  .replace(/\/sky[0-9]\.jpg/g, (path) => data(path, 'image/jpeg'))
   .replaceAll('/wing.svg', data('wing.svg', 'image/svg+xml'))
   .replaceAll('/flight.png', data('flight.png', 'image/png'))
   .replaceAll('/ECDICT-LICENSE.txt', data('credits.txt', 'text/plain'))

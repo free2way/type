@@ -76,7 +76,7 @@ test('long text file import and completion', async ({ page: p }) => {
   await p.keyboard.type("Let's go.")
   await expect(p.locator('dialog')).toContainText('长文练习结束')
 })
-for (let i = 0; i < 3; i++)
+for (let i = 0; i < 6; i++)
   test('play mission ' + (i + 1) + ' to victory', async ({ page: p }) => {
     await p.getByText('飞行游戏').click()
     await p.locator('.levels button').nth(i).click()
@@ -87,13 +87,25 @@ for (let i = 0; i < 3; i++)
     await p.keyboard.down('ArrowLeft')
     await p.waitForTimeout(125)
     await p.keyboard.up('ArrowLeft')
-    const end = Date.now() + 47000
+    await expect(p.locator('.targetStrip')).toHaveText(/[A-Z]/)
+    if (i === 0) await p.keyboard.press('q')
+    const entered: string[] = []
+    const end = Date.now() + 54000
     while (Date.now() < end && (await p.locator('.gameMenu').count()) === 0) {
-      const key = await p.locator('.mobileFire button').first().textContent()
-      if (key && key.length === 1) await p.keyboard.press(key.toLowerCase())
+      const [key] = await p.locator('.mobileFire button').allTextContents()
+      if (key && key.length === 1) {
+        entered.push(key)
+        await p.keyboard.press(key.toLowerCase())
+      }
       await p.waitForTimeout(100)
     }
     await expect(p.locator('h1')).toHaveText('关卡完成')
+    if (i === 1) expect(entered.sort().join('')).toEqual('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+    if (i === 0) {
+      await p.locator('.reviewBtn').click()
+      await p.keyboard.press('f')
+      await expect(p.locator('dialog')).toContainText('复练完成')
+    }
   })
 test('standalone app works with no network', async ({ page: p }) => {
   const { pathToFileURL } = await import('node:url')
@@ -122,3 +134,38 @@ test('large pasted article, special characters and keyboard hints', async ({ pag
   await p.keyboard.type('Test: ' + String.fromCharCode(96))
   await expect(p.locator('.line')).toHaveText('English text for a long article.')
 })
+for (let i = 0; i < 6; i++)
+  test('complete meadow ' + (i + 1), async ({ page: p }) => {
+    await p.getByText('打地鼠').first().click()
+    await p.locator('.meadowLevels button').nth(i).click()
+    await p.getByText('开始游戏').click()
+    await p.keyboard.press('Escape')
+    await p.getByText('继续游戏').click()
+    if (i === 0) await p.keyboard.press('q')
+    const targets: string[] = []
+    const end = Date.now() + 37000
+    while (Date.now() < end && (await p.locator('.farm.playing').count())) {
+      const t = await p
+        .locator('.popUp:not(.fled):not(.bonked):not(.waiting) .moleLabel')
+        .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))
+      if (t[0]) {
+        targets.push(t[0])
+        await p.keyboard.type(t[0].toLowerCase(), { delay: 15 })
+      }
+      await p.waitForTimeout(65)
+    }
+    await expect(p.locator('.farm.won')).toHaveCount(1)
+    if (i === 1) expect(targets.sort().join('')).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+    if (i >= 2) {
+      expect(targets.filter((w) => w.length === 1)).toHaveLength([9, 26, 7, 6, 5, 4][i])
+      expect(targets.filter((w) => w.length > 1)).toHaveLength([0, 0, 7, 9, 10, 12][i])
+    }
+    if (i === 0) {
+      await p.locator('.reviewBtn').click()
+      await p.keyboard.press('f')
+      await expect(p.locator('dialog')).toContainText('复练完成')
+      await p.getByText('返回结算').click()
+      await p.getByText('下一关').click()
+      await expect(p.locator('.meadowLevels button').nth(1)).toHaveAttribute('aria-pressed', 'true')
+    }
+  })

@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpen,
   ChevronDown,
   Clock3,
+  CalendarCheck,
   FileText,
   Gamepad2,
   Gauge,
@@ -25,6 +26,8 @@ import { Alphabet } from './Alphabet'
 import { Account } from './Account'
 import { currentUser, makeStore, Store, useStore, type User } from './storage'
 import { Dialog, Importer, Library, Settings } from './Panels'
+import { Daily } from './Daily'
+import { Training, createTraining, useTraining } from './training'
 import { Game } from './Game'
 import { MoleGame } from './MoleGame'
 import { books } from './words'
@@ -34,16 +37,23 @@ import '@fontsource-variable/dm-sans'
 import './style.css'
 import './keyboard.css'
 
-const modes = ['字母入门', '单词练习', '长文练习', '飞行游戏', '打地鼠']
+const modes = ['字母入门', '单词练习', '长文练习', '飞行游戏', '打地鼠', '每日挑战']
 const emptyHit = { code: '', bad: false }
 const zero = { correct: 0, total: 0, finished: 0 }
 function App() {
   const [user, setUser] = useState(currentUser)
   const [failed, setFailed] = useState(false)
   const store = useMemo(() => makeStore(user?.id ?? '', () => setFailed(true)), [user?.id])
+  const api = useMemo(() => createTraining(store), [store])
+  useEffect(() => {
+    window.addEventListener('storage', api.refresh)
+    return () => window.removeEventListener('storage', api.refresh)
+  }, [api])
   return (
     <Store.Provider value={store}>
-      <Workspace key={user?.id ?? 'guest'} user={user} change={setUser} />
+      <Training.Provider value={api}>
+        <Workspace key={user?.id ?? 'guest'} user={user} change={setUser} />
+      </Training.Provider>
       {failed && (
         <div className="toast" role="alert">
           无法保存部分练习记录，请检查浏览器存储空间。
@@ -98,7 +108,7 @@ function Workspace({ user, change }: { user: User | null; change: (user: User | 
             TypePilot
           </div>
           <nav>
-            {[Keys, BookOpen, FileText, Gamepad2, Hammer].map((Icon, i) => (
+            {[Keys, BookOpen, FileText, Gamepad2, Hammer, CalendarCheck].map((Icon, i) => (
               <button key={i} aria-current={i === mode ? 'page' : undefined} onClick={() => navigate(i)}>
                 <Icon />
                 {modes[i]}
@@ -163,7 +173,9 @@ function Workspace({ user, change }: { user: User | null; change: (user: User | 
           </div>
         </div>
       </header>
-      {mode === 4 ? (
+      {mode === 5 ? (
+        <Daily opts={opts} blocked={blocked} fly={() => navigate(3)} />
+      ) : mode === 4 ? (
         <MoleGame sound={opts.sound} blocked={blocked} />
       ) : mode === 3 ? (
         <Game opts={opts} blocked={blocked} />
@@ -199,6 +211,7 @@ function Practice({
   notify: (msg: string) => void
 }) {
   const { read, save } = useStore()
+  const train = useTraining()
   const [book, setBook] = useState(() => read('book', 0))
   const [stars, setStars] = useState(() => read<string[]>('stars', []))
   const [errors, setErrors] = useState(() => read<string[]>('errors', []))
@@ -354,6 +367,8 @@ function Practice({
       bad = key !== expected[cursor]
       const finish = !bad && cursor + 1 === expected.length
       if (opts.sound && opts.click) tone(bad ? 'miss' : finish ? 'win' : 'click')
+      if (!textMode && (bad || finish)) train.study(expected, finish)
+      if (textMode && finish) train.activity()
       if (bad && !textMode && !errors.includes(expected)) {
         const updated = [...errors, expected]
         setErrors(updated)
@@ -389,7 +404,7 @@ function Practice({
     },
     [],
   )
-  useEffect(() => {
+  useLayoutEffect(() => {
     function handle(e: KeyboardEvent) {
       if (paused || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return
       if (e.key === 'Tab' && (textMode || e.shiftKey)) return

@@ -1,0 +1,244 @@
+main.daily {
+  width: min(915px, 90vw);
+  padding: clamp(24px, 5vh, 60px) 0;
+}
+.loghead,
+.loghead > *,
+.daily button,
+.flightLog,
+.reviewRow,
+.reviewRow h2,
+.week,
+.week i,
+.ticks,
+.upcoming > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.loghead,
+.flightLog,
+.reviewRow,
+.upcoming > div {
+  justify-content: space-between;
+}
+.loghead {
+  font-size: 15px;
+  font-weight: 550;
+  color: #59554d;
+  margin-bottom: 22px;
+}
+.loghead svg,
+.reviewRow svg {
+  color: var(--orange);
+}
+.ticket {
+  border-radius: 19px;
+  background: #f4ecdf;
+  border: 1px solid #ede0ce;
+  overflow: hidden;
+  position: relative;
+  padding: clamp(26px, 4vw, 48px);
+  isolation: isolate;
+}
+.travelArt {
+  position: absolute;
+  right: 4%;
+  width: 37%;
+  top: 2%;
+  height: 98%;
+  background: var(--flight-art) left center / 315% auto no-repeat;
+  mix-blend-mode: multiply;
+  filter: contrast(1.1);
+  z-index: -1;
+}
+.dateTag {
+  color: #b65129;
+  font-size: 12px;
+  font-weight: 770;
+  letter-spacing: 0.16em;
+}
+.daily h1 {
+  font-size: clamp(30px, 3.2vw, 46px);
+  margin: 12px 0 6px;
+  letter-spacing: -0.03em;
+}
+.daily p,
+.daily summary {
+  margin: 4px 0;
+  color: #746c60;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ticks {
+  margin: 21px 0 26px;
+  gap: 5px;
+}
+.ticks i {
+  width: 21px;
+  height: 7px;
+  background: #dbd1c3;
+  border-radius: 2px;
+}
+.ticks .done {
+  background: var(--orange);
+}
+.ticks b {
+  white-space: nowrap;
+  font-size: 14px;
+  margin-left: 10px;
+}
+.daily h2 {
+  font-size: 19px;
+  margin: 0 0 6px;
+  font-weight: 650;
+}
+.flightLog,
+.reviewRow {
+  padding: 28px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.reviewRow h2 b {
+  font-size: 13px;
+  color: var(--orange);
+  margin-left: 4px;
+}
+.week {
+  gap: clamp(12px, 2vw, 28px);
+  text-align: center;
+}
+.week i {
+  font-style: normal;
+  background: #ede9e1;
+  color: #7e786e;
+  justify-content: center;
+  font-weight: 600;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  margin-bottom: 6px;
+}
+.week small {
+  color: #776e64;
+}
+.week .learned {
+  background: var(--orange);
+  color: white;
+}
+.daily summary {
+  cursor: pointer;
+  display: list-item;
+}
+.daily details {
+  margin: 19px 4px;
+}
+.upcoming {
+  max-height: 240px;
+  overflow: auto;
+  margin-top: 14px;
+}
+.upcoming > div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.upcoming span {
+  color: #82796a;
+  flex: 1;
+}
+.daily .toast {
+  animation: toastDone 3s forwards;
+}
+@keyframes toastDone {
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.recall .word {
+  white-space: pre;
+}
+@media (min-width: 761px) and (max-width: 1350px) {
+  .headerInner {
+    width: 96%;
+    grid-template-columns: auto 1fr auto;
+  }
+  .headerInner nav {
+    gap: 1.5vw;
+    justify-content: center;
+  }
+  .headerInner nav button {
+    font-size: 14px;
+    gap: 5px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .headerInner nav svg {
+    display: none;
+  }
+  .headerInner nav {
+    gap: 1.1vw;
+  }
+  .headerInner .brand {
+    font-size: 21px;
+  }
+  .headerInner .tools i {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  .headerInner nav svg {
+    display: none;
+  }
+  .headerInner nav button {
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  .loghead {
+    font-size: 13px;
+  }
+  .loghead > * {
+    gap: 3px;
+  }
+  .daily .travelArt {
+    width: 29%;
+    height: 48%;
+    right: 2%;
+  }
+  .daily .ticket {
+    padding: 21px 15px;
+  }
+  .ticket p {
+    max-width: 65%;
+  }
+  .dateTag {
+    font-size: 10px;
+  }
+  .ticket h1 {
+    font-size: clamp(20px, 6.2vw, 25px);
+  }
+  .ticks i {
+    width: 5vw;
+  }
+  .flightLog {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .week {
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .week i {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .daily h2 {
+    font-size: 17px;
+  }
+  .daily .secondary {
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+}
